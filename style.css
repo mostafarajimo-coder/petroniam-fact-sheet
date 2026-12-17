@@ -2337,25 +2337,93 @@ body {
 }
 
 
-/* آدرس دفتر در نوار اطلاعات تماس */
-.page-scope .contact-bottom .contact-address {
-  align-items: flex-start;
-  min-width: 0;
-}
-.page-scope .contact-bottom .contact-address > b {
-  flex: 0 0 5mm;
-  color: var(--gold2);
-}
-.page-scope .contact-bottom .contact-address span {
-  white-space: normal;
-  overflow-wrap: anywhere;
-  text-align: right;
-  font-family: "Vazirmatn", Tahoma, Arial, sans-serif;
-  font-size: 6.5pt;
-  line-height: 1.85;
-}
+/* =========================================================
+   PETRONIAM MOBILE PATCH — CONTACT VISIBILITY + INDUSTRIES
+   Keep the complete original stylesheet above this section.
+   ========================================================= */
 @media screen and (max-width: 850px) {
+  .page-scope .industries-strip {
+    flex: 0 0 auto;
+    height: auto;
+    min-height: 0;
+    margin-left: 5mm;
+    margin-right: 5mm;
+    padding-bottom: 2mm;
+  }
+  .page-scope .industries-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    width: 100%;
+  }
+  .page-scope .industry-item {
+    min-height: 27mm;
+    padding: 2mm 1mm;
+    border-bottom: 1px solid rgba(198,160,78,.35);
+  }
+  .page-scope .industry-item > span {
+    white-space: normal;
+    overflow-wrap: anywhere;
+    font-size: 6.2pt;
+  }
+
+  /* Contact section must remain visible below the refinery image. */
+  .page-scope aside.contact-panel.contact-bottom,
+  .page-scope .contact-bottom {
+    display: grid !important;
+    visibility: visible !important;
+    opacity: 1 !important;
+    position: relative;
+    width: 100%;
+    height: auto;
+    min-height: 0;
+    max-height: none;
+    flex: 0 0 auto;
+    grid-template-columns: minmax(0, 1fr);
+    grid-auto-rows: auto;
+    gap: 2.5mm;
+    margin: 0;
+    padding: 5mm 5mm;
+    overflow: visible;
+    background: var(--green, #062f22);
+    color: #fffdf5;
+    z-index: 2;
+  }
+  .page-scope .contact-bottom .contact-heading,
+  .page-scope .contact-bottom .contact-line,
+  .page-scope .contact-bottom .contact-note {
+    display: flex;
+    visibility: visible;
+    opacity: 1;
+    min-width: 0;
+    width: 100%;
+  }
+  .page-scope .contact-bottom .contact-heading {
+    align-items: center;
+    gap: 3mm;
+  }
+  .page-scope .contact-bottom .contact-line {
+    align-items: flex-start;
+    gap: 2.5mm;
+    padding: 2mm 0;
+    border: 0;
+    border-bottom: 1px solid rgba(255,255,255,.22);
+  }
+  .page-scope .contact-bottom .contact-line span,
+  .page-scope .contact-bottom .contact-line a {
+    display: block;
+    color: #fffdf5;
+    font: 9pt/1.9 "Vazirmatn", Tahoma, sans-serif;
+    white-space: normal;
+    overflow-wrap: anywhere;
+    word-break: normal;
+  }
   .page-scope .contact-bottom .contact-address span {
-    font-size: 8pt;
+    font-size: 8.5pt;
+    line-height: 2;
+  }
+  .page-scope .contact-bottom .contact-note {
+    display: block;
+    margin: 1mm 0 0;
+    color: #f2ead5;
+    font: 8pt/1.9 "Vazirmatn", Tahoma, sans-serif;
   }
 }
