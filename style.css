@@ -1,39 +1,13 @@
-
 /* =========================================================
    شرکت فرآیندهای پیشرو پترونیام | PETRONIAM
-   فایل اصلی استایل فکت‌شیت دو صفحه‌ای
-   نسخه راهنماگذاری‌شده
-
-   راهنمای ویرایش:
-   1. رنگ‌ها از بخش 01 تغییر می‌کنند.
-   2. تنظیمات صفحه اول در بخش‌های 03 تا 07 است.
-   3. تنظیمات صفحه دوم در بخش‌های 08 تا 13 است.
-   4. نمایشگر موبایل در بخش 15 است.
-   5. تنظیمات چاپ A4 در بخش 16 است.
-
-   نکته: ساختار HTML باید با کلاس‌های این فایل هماهنگ باشد.
-   ========================================================= */
-
-
-/* =========================================================
-   01 ـ رنگ‌بندی اصلی شرکت
-   ---------------------------------------------------------
-   کاربرد:
-   تغییر رنگ‌های اصلی تمام صفحات.
-
-   --green    : سبز تیره اصلی
-   --green2   : سبز متوسط
-   --green3   : سبز روشن‌تر
-   --gold     : طلایی اصلی
-   --gold2    : طلایی روشن
-   --cream    : رنگ زمینه صفحات
-   --paper    : سفید مایل به کرم
-   --ink      : رنگ متن تیره
-   --muted    : رنگ متن فرعی
+   فایل استایل فکت‌شیت دو صفحه‌ای — تم سبز-طلایی بروشور
    ========================================================= */
 
 @import url('https://fonts.googleapis.com/css2?family=Vazirmatn:wght@300;400;500;600;700;800&display=swap');
 
+/* =========================================================
+   01 ـ رنگ‌بندی اصلی شرکت (الهام از بروشور)
+   ========================================================= */
 :root {
   --green: #062f22;
   --green2: #0a422f;
@@ -47,77 +21,58 @@
 
   --ink: #172a20;
   --muted: #667268;
-}
 
+  --glass: rgba(6, 47, 34, .78);
+  --glass-border: rgba(198, 160, 78, .55);
+  --glow: rgba(198, 160, 78, .35);
+}
 
 /* =========================================================
-   02 ـ تنظیمات عمومی سند
-   ---------------------------------------------------------
-   کاربرد:
-   تنظیم فونت، رنگ پس‌زمینه، فاصله‌ها و ساختار صفحات.
-
-   برای تغییر فاصله صفحات روی نمایشگر:
-   مقدار padding در .spread را تغییر بده.
-
-   برای تغییر ابعاد صفحات چاپی:
-   بخش 16 را بررسی کن.
+   02 ـ تنظیمات عمومی
    ========================================================= */
+* { box-sizing: border-box; }
 
-* {
-  box-sizing: border-box;
-}
-
-html,
-body {
-  margin: 0;
-  padding: 0;
-}
+html, body { margin: 0; padding: 0; }
 
 body {
-  background: #d6d4c9;
-  color: var(--ink);
+  background: #0a1f18;
+  color: var(--paper);
   font-family: "Vazirmatn", Tahoma, sans-serif;
 }
 
-.spread {
-  padding: 24px 0;
-}
+.spread { padding: 24px 0; }
 
 .page {
   width: 210mm;
   height: 297mm;
   margin: 0 auto 24px;
-
-  background: var(--cream);
-
   position: relative;
   overflow: hidden;
 
-  box-shadow: 0 9px 32px #15251c30;
+  background:
+    radial-gradient(circle at 15% 0%, #14563d 0%, transparent 45%),
+    radial-gradient(circle at 85% 100%, #0a422f 0%, transparent 50%),
+    linear-gradient(160deg, #062f22 0%, #0a422f 55%, #062f22 100%);
+
+  color: var(--paper);
+  box-shadow: 0 9px 32px #00000070;
 
   display: flex;
   flex-direction: column;
 }
 
-
 /* =========================================================
-   03 ـ صفحه اول: تنظیمات کلی و سربرگ
-   ---------------------------------------------------------
-   کاربرد:
-   کنترل فاصله بالای صفحه اول و ساختار سربرگ.
-
-   .page-about   : صفحه اول
-   .brand-header : محدوده سربرگ
-   .brand-lockup : مجموعه لوگو و نام شرکت
+   03 ـ صفحه اول: سربرگ
    ========================================================= */
-
-.page-about {
-  padding: 10mm 0 0;
-}
+.page-about { padding: 8mm 0 0; }
 
 .brand-header {
-  padding: 0 9mm 7mm;
-  border-bottom: 1px solid #d7cfbb;
+  margin: 0 9mm;
+  padding: 4mm 6mm 5mm;
+  background: linear-gradient(90deg, #062f22, #0a422f, #062f22);
+  border: 1px solid var(--glass-border);
+  border-radius: 5mm;
+  box-shadow: 0 0 18px var(--glow);
 }
 
 .brand-lockup {
@@ -127,26 +82,12 @@ body {
   min-height: 22mm;
 }
 
-
-/* ---------------------------------------------------------
-   لوگوی شرکت
-
-   width  : عرض لوگو
-   height : ارتفاع لوگو
-
-   برای بزرگ‌تر کردن لوگو این دو مقدار را افزایش بده.
-   --------------------------------------------------------- */
-
 .logo {
   width: 23mm;
   height: 21mm;
   object-fit: contain;
+  filter: drop-shadow(0 0 6px var(--glow));
 }
-
-
-/* ---------------------------------------------------------
-   نام انگلیسی شرکت
-   --------------------------------------------------------- */
 
 .brand-english {
   display: flex;
@@ -156,25 +97,21 @@ body {
 
 .brand-english strong {
   font: 700 22px Georgia, serif;
-  color: var(--green);
+  color: var(--gold2);
 }
 
 .brand-english span {
   font: 14px Georgia, serif;
-  color: var(--green);
+  color: var(--gold);
   margin-top: 5px;
 }
-
-
-/* ---------------------------------------------------------
-   خط جداکننده و نام فارسی
-   --------------------------------------------------------- */
 
 .brand-divider {
   height: 17mm;
   width: 1px;
-  background: var(--green);
+  background: var(--gold);
   margin: 0 5px;
+  opacity: .7;
 }
 
 .brand-persian {
@@ -185,48 +122,35 @@ body {
 
 .brand-persian strong {
   font-size: 15px;
-  color: var(--green);
+  color: var(--gold2);
   font-weight: 800;
 }
 
 .brand-persian span {
   font: 13px Georgia, serif;
-  color: var(--green);
+  color: var(--gold);
 }
 
-
 /* =========================================================
-   04 ـ صفحه اول: شعار و تصویر اصلی
-   ---------------------------------------------------------
-   .tagline           : شعار شرکت
-   .hero-photo        : قاب تصویر اصلی
-   .hero-photo img    : تصویر اصلی
-   .hero-shade        : لایه تیره روی تصویر
-   .hero-photo-caption: نوشته روی تصویر
-
-   برای تغییر ارتفاع تصویر:
-   height در .hero-photo را تغییر بده.
+   04 ـ شعار و تصویر اصلی
    ========================================================= */
-
 .tagline {
   padding: 6mm 9mm 4mm;
-
   display: flex;
   flex-direction: column;
   gap: 3px;
-
   position: relative;
   z-index: 3;
 }
 
 .tagline strong {
   font-size: 14px;
-  color: var(--green);
+  color: var(--gold2);
 }
 
 .tagline span {
   font: 14px Georgia, serif;
-  color: var(--ink);
+  color: #dbe6dc;
 }
 
 .tagline i,
@@ -237,20 +161,17 @@ body {
   height: 2px;
   background: var(--gold);
   margin-top: 7px;
+  box-shadow: 0 0 8px var(--glow);
 }
 
 .hero-photo {
-  height: 112mm;
-
+  height: 100mm;
+  margin: 0 9mm;
+  border: 1px solid var(--glass-border);
+  border-radius: 5mm;
   position: relative;
   overflow: hidden;
-
-  background: linear-gradient(
-    130deg,
-    #8b9d8c,
-    #244b39 55%,
-    #0b3024
-  );
+  box-shadow: 0 0 18px var(--glow);
 }
 
 .hero-photo img {
@@ -258,83 +179,40 @@ body {
   height: 100%;
   object-fit: cover;
   display: block;
+  filter: saturate(.9) contrast(1.05) brightness(.92) sepia(.12);
 }
 
 .hero-shade {
   position: absolute;
   inset: 0;
-
-  background: linear-gradient(
-    0deg,
-    #071e16a8,
-    transparent 40%
-  );
+  background: linear-gradient(0deg, #071e16c9, transparent 45%);
 }
 
 .hero-photo-caption {
   position: absolute;
-  bottom: 10mm;
-  left: 10mm;
-
+  bottom: 8mm;
+  left: 8mm;
   color: #fff;
-
   font: 10px Arial, sans-serif;
   letter-spacing: 2px;
   direction: ltr;
 }
 
-.hero-photo-caption b {
-  color: var(--gold2);
-}
-
+.hero-photo-caption b { color: var(--gold2); }
 
 /* =========================================================
-   05 ـ صفحه اول: معرفی شرکت
-   ---------------------------------------------------------
-   .about-panel : زمینه اصلی معرفی
-   .about-copy  : محدوده متن معرفی
-   .fa-copy     : متن فارسی
-   .en-copy     : متن انگلیسی
-
-   برای تغییر ارتفاع یا فضای متن:
-   padding در .about-panel را تغییر بده.
-
-   برای تغییر اندازه متن فارسی:
-   font-size در .fa-copy را تغییر بده.
+   05 ـ معرفی شرکت (پنل شیشه‌ای تیره)
    ========================================================= */
-
 .about-panel {
-  background: var(--green);
-  color: #fff;
-
-  position: relative;
   flex: 1;
-
-  margin-top: -1px;
-  padding: 9mm 10mm 7mm;
-
+  margin: 5mm 9mm 0;
+  padding: 7mm 8mm 6mm;
+  background: var(--glass);
+  border: 1px solid var(--glass-border);
+  border-radius: 5mm;
+  box-shadow: 0 0 18px var(--glow);
+  position: relative;
   overflow: hidden;
-}
-
-
-/* انحنای بالای بخش معرفی */
-
-.about-panel:before {
-  content: "";
-
-  position: absolute;
-  left: -8%;
-  right: -8%;
-  top: -18mm;
-
-  height: 25mm;
-
-  background: var(--cream);
-
-  border-radius: 0 0 50% 45%;
-  transform: rotate(-2deg);
-
-  border-bottom: 4px solid var(--gold);
 }
 
 .about-copy {
@@ -347,24 +225,22 @@ body {
   font: 700 8px Arial, sans-serif;
   letter-spacing: 1.6px;
   color: var(--gold);
-
   margin: 0 0 4px;
   direction: ltr;
 }
 
-.about-copy .eyebrow {
-  color: var(--gold2);
-}
+.about-copy .eyebrow { color: var(--gold2); }
 
 .about-copy h1 {
   font-size: 22px;
   margin: 0;
   line-height: 1.4;
+  color: var(--gold2);
 }
 
 .about-copy h2 {
   font: 17px Georgia, serif;
-  color: var(--gold2);
+  color: var(--gold);
   margin: 0 0 8px;
 }
 
@@ -372,45 +248,29 @@ body {
   font-size: 10px;
   line-height: 2;
   margin: 0 0 5px;
+  color: #f3efe3;
 }
 
 .en-copy {
   font: 10px/1.5 Georgia, serif;
-
   direction: ltr;
   text-align: left;
-
   color: #dbe6dc;
-
   margin: 0;
   max-width: 118mm;
 }
 
-
 /* =========================================================
-   06 ـ صفحه اول: المان گرافیکی و ارزش‌های شرکت
-   ---------------------------------------------------------
-   .world-mark  : نشان گرافیکی
-   .globe-lines : خطوط تزئینی
-   .value-grid  : چهار ارزش شرکت
-   .value-icon  : آیکون هر ارزش
-
-   برای تغییر تعداد ستون‌ها:
-   repeat(4,1fr) را تغییر بده.
+   06 ـ نشان گرافیکی و ارزش‌ها
    ========================================================= */
-
 .world-mark {
   position: absolute;
-
-  right: 12mm;
-  top: 28mm;
-
+  right: 8mm;
+  top: 8mm;
   width: 42mm;
   height: 30mm;
-
-  opacity: .22;
+  opacity: .25;
   color: var(--gold2);
-
   display: grid;
   place-items: center;
 }
@@ -418,7 +278,6 @@ body {
 .world-mark span {
   font: 700 9px Arial, sans-serif;
   letter-spacing: 2px;
-
   text-align: center;
   z-index: 1;
 }
@@ -426,36 +285,27 @@ body {
 .globe-lines {
   position: absolute;
   inset: 0;
-
   border: 1px dotted var(--gold2);
   border-radius: 50%;
-
   transform: scaleX(1.4);
 }
 
 .globe-lines:before,
 .globe-lines:after {
   content: "";
-
   position: absolute;
   inset: 0;
-
   border: 1px dotted var(--gold2);
   border-radius: 50%;
-
   transform: scaleX(.45);
 }
 
-.globe-lines:after {
-  transform: scaleY(.45);
-}
+.globe-lines:after { transform: scaleY(.45); }
 
 .value-grid {
   display: grid;
   grid-template-columns: repeat(4, 1fr);
-
   margin-top: 8mm;
-
   position: relative;
   z-index: 1;
 }
@@ -463,32 +313,25 @@ body {
 .value-grid article {
   display: flex;
   flex-direction: column;
-
   align-items: center;
   text-align: center;
-
   padding: 0 4px;
-
-  border-left: 1px solid var(--gold);
+  border-left: 1px solid rgba(198, 160, 78, .45);
 }
 
-.value-grid article:last-child {
-  border-left: 0;
-}
+.value-grid article:last-child { border-left: 0; }
 
 .value-icon {
   width: 13mm;
   height: 13mm;
-
   border: 1.5px solid var(--gold);
   border-radius: 50%;
-
   display: grid;
   place-items: center;
-
+  background: rgba(198, 160, 78, .12);
+  box-shadow: 0 0 10px var(--glow);
   color: var(--gold2);
   font-size: 20px;
-
   margin-bottom: 5px;
 }
 
@@ -499,1931 +342,169 @@ body {
 
 .value-grid small {
   font: 10px/1.35 Georgia, serif;
-  color: #e4e8df;
-
+  color: var(--gold2);
   margin-top: 3px;
   direction: ltr;
 }
 
-
 /* =========================================================
-   07 ـ صفحه اول: فوتر
-   ---------------------------------------------------------
-   .about-footer : نوار پایانی صفحه اول
-   .footer-stroke: خط طلایی
-   .page-number  : شماره صفحه
-
-   برای تغییر ارتفاع فوتر:
-   height در .about-footer را تغییر بده.
+   07 ـ فوتر صفحه اول
    ========================================================= */
-
 .about-footer {
-  height: 22mm;
-
-  background: var(--cream);
-
+  height: 20mm;
+  background: #041f16;
+  border-top: 2px solid var(--gold);
   display: flex;
   align-items: center;
-
   gap: 12px;
   padding: 0 10mm;
-
+  margin-top: 4mm;
   position: relative;
-}
-
-.about-footer:before {
-  content: "";
-
-  position: absolute;
-
-  top: -7mm;
-  left: -5%;
-
-  width: 110%;
-  height: 10mm;
-
-  background: var(--green);
-
-  border-bottom: 3px solid var(--gold);
-  border-radius: 50% 50% 0 0;
 }
 
 .about-footer div {
   display: flex;
   flex-direction: column;
-
   font: italic 14px Georgia, serif;
-  color: var(--green);
-
+  color: var(--gold2);
   position: relative;
 }
 
-.about-footer em {
-  font-size: 13px;
-}
+.about-footer em { font-size: 13px; }
 
 .footer-stroke {
   height: 1px;
   background: var(--gold);
   width: 45mm;
+  opacity: .7;
 }
 
 .page-number {
   margin-right: auto;
-
-  color: var(--green);
+  color: var(--gold2);
   font: 700 10px Arial, sans-serif;
 }
 
-
 /* =========================================================
    08 ـ صفحه دوم: سربرگ
-   ---------------------------------------------------------
-   .page-scope    : صفحه دوم
-   .scope-header : محدوده بالای صفحه
-   .scope-title   : عنوان حوزه فعالیت
-   .profile-ribbon: نوار سبز سمت سربرگ
-
-   برای تغییر ارتفاع سربرگ:
-   height در .scope-header را تغییر بده.
    ========================================================= */
-
-.page-scope {
-  padding: 0;
-}
+.page-scope { padding: 0; }
 
 .scope-header {
-  height: 39mm;
-
+  height: 31mm;
+  flex: 0 0 31mm;
   display: flex;
   align-items: stretch;
   justify-content: space-between;
-
   padding-right: 10mm;
-
-  background: var(--cream);
   position: relative;
+  background: transparent;
 }
 
-.scope-title {
-  align-self: center;
-}
+.scope-title { align-self: center; }
 
 .scope-title h1 {
   font-size: 19px;
-  color: var(--green);
-
+  color: var(--gold2);
   margin: 0;
   line-height: 1.4;
 }
 
 .scope-title h2 {
   font: 16px Georgia, serif;
-  color: #9b792f;
+  color: var(--gold);
   margin: 0;
 }
 
 .profile-ribbon {
   width: 78mm;
-
-  background: var(--green);
+  background: linear-gradient(135deg, #0a422f, #062f22);
   color: #fff;
-
   display: flex;
   flex-direction: column;
   justify-content: center;
-
   padding: 0 10mm 0 7mm;
-
   position: relative;
   overflow: hidden;
-
-  border-bottom-left-radius: 55% 28%;
-}
-
-.profile-ribbon:before {
-  content: "";
-
-  position: absolute;
-
-  left: -10mm;
-  top: -20mm;
-
-  width: 18mm;
-  height: 80mm;
-
-  border-right: 5px solid var(--gold);
-  border-radius: 50%;
-
-  transform: rotate(-12deg);
+  border: 1px solid var(--glass-border);
+  border-right: 0;
+  border-radius: 0 0 0 28mm;
+  box-shadow: 0 0 18px var(--glow);
 }
 
 .profile-ribbon span {
   font-size: 20px;
   font-weight: 800;
+  color: var(--gold2);
 }
 
 .profile-ribbon strong {
   font: 18px Georgia, serif;
-  color: var(--gold2);
+  color: var(--gold);
 }
 
 .profile-ribbon i {
   width: 36mm;
   height: 2px;
-
   background: var(--gold);
   margin-top: 8px;
+  box-shadow: 0 0 8px var(--glow);
 }
-
 
 /* =========================================================
-   09 ـ صفحه دوم: حوزه‌های فعالیت شرکت
-   ---------------------------------------------------------
-   این بخش برای نمایش شش گروه اصلی فعالیت پترونیام است.
-
-   .scope-cards : شبکه کارت‌ها
-   .scope-card  : قاب هر حوزه
-   .scope-image : تصویر حوزه
-   .scope-label : نوار عنوان
-   .scope-icon  : آیکون حوزه
-   .scope-wide  : کارت عریض در صورت وجود در HTML
-
-   تنظیمات فعلی:
-   - دو ستون در نمایشگر بزرگ
-   - ارتفاع متوسط 43 میلی‌متر
-   - فاصله 3 میلی‌متر بین کارت‌ها
-   - تصاویر با پوشش کامل قاب
-
-   برای بزرگ‌تر یا کوچک‌تر کردن کارت‌ها:
-   height در .scope-card را تغییر بده.
+   09 ـ شش گروه حوزه فعالیت
    ========================================================= */
-
-.scope-cards {
-  padding: 5mm 9mm 0;
-
-  display: grid;
-
-  /* تعداد ستون‌ها */
-  grid-template-columns: 1fr 1fr;
-
-  /* فاصله بین کارت‌ها */
-  gap: 3mm;
-}
-
-/* اندازه متوسط کارت‌های حوزه فعالیت */
-
-.scope-card {
-  height: 43mm;
-
-  border-radius: 4mm;
-  overflow: hidden;
-
-  position: relative;
-
-  background: #355d4a;
-}
-
-/* قاب تصویر هر حوزه */
-
-.scope-image {
-  height: 100%;
-  width: 100%;
-
-  background: linear-gradient(
-    135deg,
-    #9aab9e,
-    #315a47
-  );
-}
-
-/* تصویر داخل کارت */
-
-.scope-image img {
-  width: 100%;
-  height: 100%;
-
-  object-fit: cover;
-  display: block;
-}
-
-/* نوار عنوان حوزه */
-
-.scope-label {
-  position: absolute;
-
-  bottom: 0;
-  right: 0;
-  left: 0;
-
-  min-height: 13mm;
-
-  background: var(--green);
-  color: #fff;
-
-  display: flex;
-  align-items: center;
-
-  gap: 8px;
-  padding: 2mm 4mm;
-}
-
-/* آیکون حوزه فعالیت */
-
-.scope-icon {
-  width: 10mm;
-  height: 10mm;
-
-  border: 1px solid var(--gold);
-  border-radius: 50%;
-
-  display: grid;
-  place-items: center;
-
-  color: var(--gold2);
-  font-size: 17px;
-
-  flex: none;
-}
-
-/* عنوان فارسی و انگلیسی کارت */
-
-.scope-label div {
-  display: flex;
-  flex-direction: column;
-  gap: 1px;
-}
-
-.scope-label strong {
-  font-size: 10px;
-}
-
-.scope-label span {
-  font: 10px Georgia, serif;
-
-  direction: ltr;
-  text-align: right;
-}
-
-/* کارت عریض، فقط در صورت وجود کلاس scope-wide در HTML */
-
-.scope-wide {
-  grid-column: 1 / -1;
-  height: 38mm;
-}
-
-.scope-wide .scope-label {
-  min-height: 12mm;
-}
-
-
-/* =========================================================
-   10 ـ صفحه دوم: بخش پایین
-   ---------------------------------------------------------
-   .bottom-row : تقسیم فضای پایین صفحه به دو قسمت
-   .why-panel  : بخش چرا پترونیام؟
-   .contact-panel: اطلاعات تماس
-
-   برای تغییر نسبت دو ستون:
-   مقادیر grid-template-columns را تغییر بده.
-
-   مقدار اول مربوط به بخش چرا پترونیام است.
-   مقدار دوم مربوط به اطلاعات تماس است.
-   ========================================================= */
-
-.bottom-row {
-  display: grid;
-
-  grid-template-columns: 1.18fr .82fr;
-
-  gap: 5mm;
-  padding: 5mm 9mm 0;
-
-  flex: 1;
-  min-height: 0;
-}
-
-
-/* =========================================================
-   11 ـ صفحه دوم: چرا پترونیام؟
-   ---------------------------------------------------------
-   .why-panel   : محدوده معرفی مزیت‌ها
-   .why-heading : عنوان
-   .why-fa      : فهرست فارسی
-   .why-en      : فهرست انگلیسی
-
-   برای تغییر اندازه متن فارسی:
-   font-size در .why-fa li را تغییر بده.
-   ========================================================= */
-
-.why-panel {
-  padding: 2mm 1mm 0;
-}
-
-.why-heading h2 {
-  font-size: 18px;
-  color: var(--green);
-  margin: 0;
-}
-
-.why-heading strong {
-  font: 16px Georgia, serif;
-  color: #9b792f;
-}
-
-.why-heading i {
-  margin-top: 5px;
-}
-
-.why-fa {
-  list-style: none;
-  padding: 0;
-  margin: 4mm 0 2mm;
-}
-
-.why-fa li {
-  font-size: 9px;
-  line-height: 2.05;
-
-  position: relative;
-  padding-right: 17px;
-}
-
-.why-fa li:before {
-  content: "✓";
-
-  position: absolute;
-
-  right: 0;
-  top: 2px;
-
-  width: 12px;
-  height: 12px;
-
-  border-radius: 50%;
-
-  background: var(--gold);
-  color: #fff;
-
-  font: 700 9px Arial, sans-serif;
-  text-align: center;
-  line-height: 12px;
-}
-
-.why-en {
-  list-style: none;
-
-  padding: 0;
-  margin: 0;
-
-  direction: ltr;
-  text-align: left;
-}
-
-.why-en li {
-  font: 10px/1.55 Georgia, serif;
-
-  padding-left: 16px;
-  position: relative;
-}
-
-.why-en li:before {
-  content: "✓";
-
-  position: absolute;
-  left: 0;
-
-  color: var(--gold);
-  font-weight: bold;
-}
-
-
-/* =========================================================
-   12 ـ صفحه دوم: اطلاعات تماس
-   ---------------------------------------------------------
-   .contact-panel   : کادر سبز تماس
-   .contact-heading : عنوان اطلاعات تماس
-   .contact-line    : هر ردیف اطلاعات
-
-   برای تغییر اندازه کادر:
-   padding و min-height را تغییر بده.
-
-   برای تغییر اندازه نوشته‌ها:
-   font-size در .contact-line را تغییر بده.
-   ========================================================= */
-
-.contact-panel {
-  background: var(--green);
-  color: #fff;
-
-  border-radius: 7mm 0 0 0;
-
-  padding: 5mm 6mm;
-  min-height: 53mm;
-}
-
-.contact-heading {
-  display: flex;
-  align-items: center;
-
-  gap: 8px;
-  margin-bottom: 3mm;
-}
-
-.contact-heading > span {
-  font-size: 25px;
-  color: var(--gold2);
-}
-
-.contact-heading h2 {
-  font-size: 15px;
-  margin: 0;
-  color: #fff;
-}
-
-.contact-heading strong {
-  font: 12px Georgia, serif;
-  color: var(--gold2);
-}
-
-.contact-line {
-  display: flex;
-  align-items: center;
-
-  gap: 9px;
-
-  border-bottom: 1px solid #ffffff55;
-
-  padding: 2mm 0;
-  font-size: 9px;
-}
-
-.contact-line b {
-  color: var(--gold2);
-
-  font-size: 14px;
-  width: 7mm;
-
-  text-align: center;
-}
-
-.contact-line span {
-  color: #e8eee8;
-}
-
-
-/* =========================================================
-   13 ـ صفحه دوم: فوتر
-   ---------------------------------------------------------
-   .scope-footer : نوار پایانی صفحه دوم
-   .footer-wave  : انحنای طلایی
-   تصویر فوتر از HTML دریافت می‌شود.
-
-   برای تغییر ارتفاع فوتر:
-   height را تغییر بده.
-   ========================================================= */
-
-.scope-footer {
-  height: 22mm;
-
-  position: relative;
-  overflow: hidden;
-
-  background: var(--green);
-
-  margin-top: 4mm;
-  color: #fff;
-
-  display: flex;
-  align-items: end;
-
-  padding: 0 9mm 5mm;
-}
-
-.scope-footer img {
-  position: absolute;
-  inset: 0;
-
-  width: 100%;
-  height: 100%;
-
-  object-fit: cover;
-  opacity: .45;
-}
-
-.scope-footer:after {
-  content: "";
-
-  position: absolute;
-  inset: 0;
-
-  background: linear-gradient(
-    0deg,
-    #05271dd9,
-    #05271d55
-  );
-}
-
-.scope-footer span,
-.scope-footer b {
-  position: relative;
-  z-index: 2;
-  font-size: 8px;
-}
-
-.scope-footer b {
-  margin-right: auto;
-
-  color: var(--gold2);
-  font: 700 10px Arial, sans-serif;
-}
-
-.footer-wave {
-  position: absolute;
-  z-index: 1;
-
-  right: -5%;
-  top: -13mm;
-
-  width: 110%;
-  height: 17mm;
-
-  border-bottom: 3px solid var(--gold);
-  border-radius: 50%;
-
-  transform: rotate(-2deg);
-}
-
-
-/* =========================================================
-   14 ـ تصاویر جایگزین
-   ---------------------------------------------------------
-   کاربرد:
-   اگر تصویر بارگذاری نشود، زمینه گرادیانی نمایش داده می‌شود.
-   ========================================================= */
-
-.image-fallback {
-  background: linear-gradient(
-    135deg,
-    #789184,
-    #1b4936 55%,
-    #092d22
-  );
-
-  position: relative;
-}
-
-.image-fallback:after {
-  content: "PETRONIAM  •  INDUSTRIAL SUPPLY";
-
-  position: absolute;
-
-  left: 10px;
-  bottom: 10px;
-
-  color: #ffffffbb;
-
-  font: 700 9px Arial, sans-serif;
-  letter-spacing: 1px;
-}
-
-
-/* =========================================================
-   15 ـ تنظیمات نمایشگرهای کوچک و موبایل
-   ---------------------------------------------------------
-   این بخش فقط برای نمایشگرهای کوچک فعال می‌شود.
-
-   breakpoint:
-   در عرض کمتر از 850 پیکسل، چیدمان تغییر می‌کند.
-
-   توجه:
-   این تنظیمات برای نمایشگر هستند و جایگزین تنظیمات چاپ نیستند.
-   ========================================================= */
-
-@media screen and (max-width: 850px) {
-
-  .spread {
-    padding: 0;
-  }
-
-  .page {
-    width: 100%;
-    height: auto;
-
-    min-height: 100vh;
-
-    margin: 0 0 14px;
-  }
-
-  .brand-lockup {
-    flex-wrap: wrap;
-  }
-
-  .brand-persian strong {
-    font-size: 12px;
-  }
-
-  .hero-photo {
-    height: 65vw;
-    min-height: 220px;
-  }
-
-  .about-panel {
-    min-height: 390px;
-  }
-
-  .world-mark {
-    display: none;
-  }
-
-  .scope-header {
-    height: auto;
-    min-height: 130px;
-
-    padding-right: 5mm;
-  }
-
-  .profile-ribbon {
-    width: 38%;
-    padding: 0 5mm;
-  }
-
-  .profile-ribbon span {
-    font-size: 15px;
-  }
-
-  .profile-ribbon strong {
-    font-size: 13px;
-  }
-
-  /* کارت‌های حوزه فعالیت در موبایل یک‌ستونه می‌شوند */
-
-  .scope-cards {
-    grid-template-columns: 1fr;
-    padding: 5mm;
-  }
-
-  .scope-card,
-  .scope-wide {
-    grid-column: auto;
-
-    height: 62vw;
-    max-height: 300px;
-  }
-
-  .bottom-row {
-    grid-template-columns: 1fr;
-
-    padding: 5mm;
-    gap: 5mm;
-  }
-
-  .contact-panel {
-    border-radius: 5mm;
-  }
-
-  .scope-footer {
-    margin-top: 5mm;
-  }
-}
-
-
-/* =========================================================
-   16 ـ تنظیمات چاپ A4 و خروجی PDF
-   ---------------------------------------------------------
-   اندازه کاغذ:
-   A4 عمودی، 210 × 297 میلی‌متر
-
-   برای تغییر اندازه صفحات چاپی، این بخش را بررسی کن.
-
-   نکته:
-   margin صفر باعث می‌شود صفحه CSS تمام سطح A4 را بگیرد.
-   در پنجره چاپ مرورگر نیز گزینه Margins را روی None قرار بده.
-   ========================================================= */
-
-@page {
-  size: A4 portrait;
-  margin: 0;
-}
-
-@media print {
-
-  html,
-  body {
-    width: 210mm;
-    background: #fff;
-  }
-
-  .spread {
-    padding: 0;
-  }
-
-  .page {
-    width: 210mm;
-    height: 297mm;
-
-    margin: 0;
-
-    box-shadow: none;
-
-    break-after: page;
-    page-break-after: always;
-  }
-
-  .page:last-child {
-    break-after: auto;
-    page-break-after: auto;
-  }
-
-  /* حفظ رنگ‌ها و تصاویر در خروجی PDF */
-
-  * {
-    -webkit-print-color-adjust: exact !important;
-    print-color-adjust: exact !important;
-  }
-}
-
-
-/* =========================================================
-   اصلاح یکپارچه صفحه دوم براساس قالب اصلی PETRONIAM
-   این بخش جایگزین چیدمان آزمایشی قبلی است.
-   صفحه اول و محتوای معرفی شرکت بدون تغییر باقی می‌مانند.
-   ========================================================= */
-
-/* سربرگ متناسب‌تر با فضای جدید */
-.page-scope .scope-header {
-  height: 31mm;
-  flex: 0 0 31mm;
-}
-
-/* چهار کارت افقی حوزه‌های اصلی */
-.page-scope .scope-cards-four {
-  flex: 0 0 53mm;
-  padding: 4mm 8mm 0;
-  display: grid;
-  grid-template-columns: repeat(4, minmax(0, 1fr));
-  gap: 2.2mm;
-  direction: rtl;
-}
-.page-scope .scope-cards-four .scope-card {
-  height: 49mm;
-  min-width: 0;
-  border: 1px solid var(--gold);
-  border-radius: 3mm;
-  background: #0a422f;
-}
-.page-scope .scope-cards-four .scope-image {
-  height: 100%;
-}
-.page-scope .scope-cards-four .scope-image img {
-  object-fit: cover;
-  object-position: center;
-}
-.page-scope .scope-cards-four .scope-label {
-  min-height: 14mm;
-  padding: 1.3mm 1.5mm;
-  gap: 1.2mm;
-  background: linear-gradient(90deg, #062f22, #0a422f);
-}
-.page-scope .scope-cards-four .scope-icon {
-  width: 7mm;
-  height: 7mm;
-  font-size: 12px;
-  border-color: var(--gold);
-  color: var(--gold2);
-}
-.page-scope .scope-cards-four .scope-label div {
-  min-width: 0;
-  gap: .5mm;
-}
-.page-scope .scope-cards-four .scope-label strong {
-  font-size: 7.1px;
-  line-height: 1.5;
-  white-space: normal;
-}
-.page-scope .scope-cards-four .scope-label span {
-  font-size: 6.2px;
-  line-height: 1.25;
-  white-space: normal;
-  text-align: right;
-}
-
-/* ردیف صنایع تحت پوشش */
-.page-scope .industries-strip {
-  flex: 0 0 37mm;
-  margin: 2mm 8mm 0;
-  padding: 1.5mm 0 0;
-  border-top: 1px solid rgba(198,160,78,.75);
-  border-bottom: 1px solid rgba(198,160,78,.5);
-}
-.page-scope .industries-heading {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  gap: 3mm;
-  margin-bottom: 1.5mm;
-}
-.page-scope .industries-heading span {
-  height: 1px;
-  flex: 1;
-  background: linear-gradient(90deg, transparent, var(--gold));
-}
-.page-scope .industries-heading span:last-child {
-  background: linear-gradient(90deg, var(--gold), transparent);
-}
-.page-scope .industries-heading h2 {
-  margin: 0;
-  color: var(--green);
-  font-size: 10pt;
-  font-weight: 800;
-}
-.page-scope .industries-grid {
-  display: grid;
-  grid-template-columns: repeat(5, minmax(0, 1fr));
-  direction: rtl;
-  align-items: stretch;
-}
-.page-scope .industry-item {
-  min-width: 0;
-  min-height: 25mm;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
-  gap: .8mm;
-  text-align: center;
-  border-left: 1px solid rgba(198,160,78,.55);
-}
-.page-scope .industry-item:last-child {
-  border-left: 0;
-}
-.page-scope .industry-item > b {
-  width: 10mm;
-  height: 10mm;
-  border: 1px solid var(--gold);
-  border-radius: 50%;
-  display: grid;
-  place-items: center;
-  color: #9b792f;
-}
-.page-scope .industry-item svg {
-  width: 6mm;
-  height: 6mm;
-  fill: none;
-  stroke: currentColor;
-  stroke-width: 1.6;
-  stroke-linecap: round;
-  stroke-linejoin: round;
-}
-.page-scope .industry-item strong {
-  color: var(--green);
-  font-size: 7.5pt;
-  line-height: 1.4;
-}
-.page-scope .industry-item > span {
-  color: #8c713b;
-  font: 6.5pt Georgia, serif;
-  white-space: nowrap;
-}
-
-/* سوابق همکاری در یک نوار جمع‌وجور و خوانا */
-.page-scope .partners-strip {
-  flex: 0 0 auto;
-  margin: 2.5mm 8mm 0;
-  padding: 1.8mm 0 2mm;
-  border-bottom: 1px solid #d9cfb8;
-  text-align: right;
-}
-.page-scope .partners-heading {
-  display: flex;
-  align-items: baseline;
-  gap: 2mm;
-  margin-bottom: 1mm;
-}
-.page-scope .partners-heading .eyebrow {
-  margin: 0;
-  color: #9b792f;
-  font: 5.8pt Georgia, serif;
-  letter-spacing: .5px;
-}
-.page-scope .partners-heading strong {
-  color: var(--green);
-  font-size: 8.5pt;
-}
-.page-scope .partners-strip p {
-  margin: 0;
-  color: #34473b;
-  font-size: 7pt;
-  line-height: 1.9;
-}
-.page-scope .partners-strip p i {
-  color: var(--gold);
-  font-style: normal;
-  padding: 0 .8mm;
-}
-
-/* چرا پترونیام در چپ و اطلاعات تماس در راست */
-.page-scope .bottom-row {
-  direction: ltr;
-  grid-template-columns: 1fr 1fr;
-  gap: 7mm;
-  padding: 4mm 8mm 3mm;
-  flex: 1 1 auto;
-  min-height: 0;
-  align-items: stretch;
-}
-.page-scope .why-panel {
-  direction: rtl;
-  text-align: right;
-  padding: 2mm 1mm 0;
-}
-.page-scope .why-heading h2 {
-  font-size: 14px;
-}
-.page-scope .why-heading strong {
-  font-size: 12px;
-}
-.page-scope .why-fa {
-  margin: 3mm 0 2mm;
-}
-.page-scope .why-fa li {
-  font-size: 8px;
-  line-height: 1.9;
-}
-.page-scope .why-en li {
-  font-size: 8px;
-  line-height: 1.5;
-}
-.page-scope .contact-panel {
-  direction: rtl;
-  min-height: 0;
-  height: 100%;
-  padding: 4mm 5mm;
-  border-radius: 5mm 0 0 0;
-  display: flex;
-  flex-direction: column;
-}
-.page-scope .contact-heading {
-  margin-bottom: 2mm;
-}
-.page-scope .contact-line {
-  padding: 1.8mm 0;
-  font-size: 8px;
-}
-.page-scope .contact-note {
-  margin: auto 0 0;
-  padding-top: 3mm;
-  color: #e8eee8;
-  font-size: 8px;
-  line-height: 1.8;
-}
-
-/* تصویر پایین صفحه: حفظ تصویر موجود و لایه تیره */
-.page-scope .scope-footer {
-  flex: 0 0 19mm;
-  height: 19mm;
-  margin-top: 0;
-  padding-bottom: 3mm;
-}
-.page-scope .scope-footer img {
-  object-position: center 48%;
-  opacity: .62;
-}
-.page-scope .scope-footer:after {
-  background: linear-gradient(90deg, #05271dd9, #05271d66, #05271dd9);
-}
-
-/* نسخه نمایشگر */
-@media screen and (max-width: 850px) {
-  .page-scope .scope-cards-four {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    flex: none;
-    padding: 5mm;
-    gap: 3mm;
-  }
-  .page-scope .scope-cards-four .scope-card {
-    height: 58vw;
-    max-height: 280px;
-  }
-  .page-scope .scope-cards-four .scope-label strong {
-    font-size: 10px;
-  }
-  .page-scope .scope-cards-four .scope-label span {
-    font-size: 8px;
-  }
-  .page-scope .industries-strip {
-    flex: none;
-    margin: 4mm 5mm 0;
-  }
-  .page-scope .industries-grid {
-    grid-template-columns: repeat(5, minmax(0, 1fr));
-  }
-  .page-scope .industry-item {
-    min-height: 26mm;
-  }
-  .page-scope .partners-strip {
-    margin: 4mm 5mm 0;
-  }
-  .page-scope .bottom-row {
-    direction: rtl;
-    grid-template-columns: 1fr;
-    padding: 5mm;
-  }
-  .page-scope .contact-panel {
-    height: auto;
-    min-height: 53mm;
-  }
-  .page-scope .scope-footer {
-    flex: none;
-    height: 22mm;
-  }
-}
-@media screen and (max-width: 480px) {
-  .page-scope .industries-grid {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-  }
-  .page-scope .industry-item {
-    border-bottom: 1px solid rgba(198,160,78,.35);
-  }
-}
-
-/* چاپ A4: جلوگیری از جدا شدن اجزای صفحه دوم */
-@media print {
-  .page-scope .scope-cards-four,
-  .page-scope .industries-strip,
-  .page-scope .partners-strip,
-  .page-scope .bottom-row,
-  .page-scope .scope-footer {
-    break-inside: avoid;
-    page-break-inside: avoid;
-  }
-  .page-scope .scope-cards-four .scope-card {
-    print-color-adjust: exact;
-    -webkit-print-color-adjust: exact;
-  }
-}
-
-
-/* اصلاح نهایی طبق درخواست: شش گروه حوزه فعالیت + کوچک‌سازی اطلاعات تماس */
 .page-scope .scope-cards-six {
-  flex: 0 0 59mm;
-  padding: 2.5mm 8mm 0;
+  flex: 0 0 72mm;
+  padding: 3mm 8mm 0;
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
-  grid-template-rows: repeat(2, 27mm);
-  gap: 2mm;
+  grid-template-rows: repeat(2, 33.5mm);
+  gap: 2.5mm 2.8mm;
   direction: rtl;
 }
+
 .page-scope .scope-cards-six .scope-card {
-  height: 27mm;
-  min-height: 27mm;
+  height: 33.5mm;
+  min-height: 33.5mm;
   min-width: 0;
   position: relative;
   overflow: hidden;
-  border: 1px solid var(--gold);
-  border-radius: 2.5mm;
+  border: 1.5px solid var(--gold);
+  border-radius: 3mm;
   background: #0a422f;
+  box-shadow: 0 0 12px var(--glow), inset 0 0 20px rgba(0,0,0,.35);
 }
+
 .page-scope .scope-cards-six .scope-image {
   position: absolute;
   inset: 0;
   height: 100%;
 }
+
 .page-scope .scope-cards-six .scope-image img {
   display: block;
   width: 100%;
   height: 100%;
   object-fit: cover;
   object-position: center;
+  filter: saturate(.9) contrast(1.05) brightness(.92) sepia(.12);
 }
+
+.page-scope .scope-cards-six .scope-image:after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(180deg, transparent 45%, rgba(6,47,34,.75) 100%);
+  pointer-events: none;
+}
+
 .page-scope .scope-cards-six .scope-label {
   position: absolute;
   inset: auto 0 0;
-  min-height: 9mm;
-  padding: 1mm 1.6mm;
-  display: flex;
-  align-items: center;
-  gap: 1.2mm;
-  background: linear-gradient(90deg, rgba(3,39,29,.97), rgba(6,47,34,.88));
-}
-.page-scope .scope-cards-six .scope-icon {
-  width: 6.5mm;
-  height: 6.5mm;
-  flex: 0 0 6.5mm;
-  display: grid;
-  place-items: center;
-  border: 1px solid var(--gold);
-  border-radius: 50%;
-  color: var(--gold2);
-  font-size: 10px;
-}
-.page-scope .scope-cards-six .scope-label > div {
-  min-width: 0;
-  display: flex;
-  flex-direction: column;
-  gap: .3mm;
-}
-.page-scope .scope-cards-six .scope-label strong {
-  color: #fffdf5;
-  font-size: 6.8px;
-  line-height: 1.45;
-  white-space: normal;
-}
-.page-scope .scope-cards-six .scope-label span {
-  color: #e4cf91;
-  font: 5.7px/1.2 Georgia, serif;
-  white-space: normal;
-  text-align: right;
-}
-
-/* پنل تماس جمع‌وجورتر؛ فضای بیشتر برای محتوای اصلی */
-.page-scope .bottom-row {
-  grid-template-columns: 1.35fr .65fr;
-  gap: 5mm;
-}
-.page-scope .contact-panel {
-  padding: 2.5mm 3mm;
-  border-radius: 3mm 0 0 0;
-}
-.page-scope .contact-heading {
-  gap: 1.5mm;
-  margin-bottom: 1mm;
-}
-.page-scope .contact-heading > span {
-  font-size: 10px;
-}
-.page-scope .contact-heading h2 {
-  font-size: 10px;
-  line-height: 1.5;
-}
-.page-scope .contact-heading strong {
-  font-size: 7px;
-}
-.page-scope .contact-line {
-  gap: 1.5mm;
-  padding: 1.2mm 0;
-  font-size: 7px;
-}
-.page-scope .contact-line > b {
-  font-size: 8px;
-}
-.page-scope .contact-note {
-  padding-top: 1.5mm;
-  font-size: 6.5px;
-  line-height: 1.6;
-}
-@media screen and (max-width: 850px) {
-  .page-scope .scope-cards-six {
-    flex: none;
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    grid-template-rows: none;
-    grid-auto-rows: 30vw;
-    padding: 5mm;
-    gap: 3mm;
-  }
-  .page-scope .scope-cards-six .scope-card { height: 30vw; }
-  .page-scope .scope-cards-six .scope-label strong { font-size: 10px; }
-  .page-scope .scope-cards-six .scope-label span { font-size: 8px; }
-  .page-scope .bottom-row { grid-template-columns: 1fr; }
-}
-
-
-/* =========================================================
-   بخش پایینی صفحه دوم: توانمندی‌ها + اطلاعات تماس
-   متن‌ها با هدف معرفی قابلیت‌های اجرایی شرکت تنظیم شده‌اند.
-   ========================================================= */
-.page-scope .bottom-row {
-  grid-template-columns: minmax(0, 1.35fr) minmax(0, .65fr);
-  gap: 6mm;
-  align-items: start;
-  padding-top: 4mm;
-}
-.page-scope .capabilities-panel {
-  direction: rtl;
-  min-width: 0;
-  padding: 1mm 1mm 0;
-  color: var(--green);
-}
-.page-scope .capabilities-heading {
-  text-align: right;
-  padding-bottom: 2mm;
-  border-bottom: 1px solid #d9cba9;
-  margin-bottom: 2mm;
-}
-.page-scope .capabilities-heading .eyebrow {
-  margin: 0 0 1mm;
-  color: #a1813c;
-  font: 6.5pt Georgia, serif;
-  letter-spacing: .6px;
-}
-.page-scope .capabilities-heading h2 {
-  margin: 0;
-  color: var(--green);
-  font: 800 13pt/1.6 "Vazirmatn", Tahoma, sans-serif;
-}
-.page-scope .capabilities-heading strong {
-  display: block;
-  margin-top: .5mm;
-  color: #9b792f;
-  font: 9pt Georgia, serif;
-}
-.page-scope .capabilities-heading i {
-  display: block;
-  width: 34mm;
-  height: 1px;
-  margin: 2mm 0 0 auto;
-  background: var(--gold);
-}
-.page-scope .capability-list {
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  column-gap: 5mm;
-  row-gap: 2.5mm;
-}
-.page-scope .capability-item {
-  min-width: 0;
-  display: flex;
-  align-items: flex-start;
-  gap: 2mm;
-}
-.page-scope .capability-item > b {
-  flex: 0 0 7mm;
-  width: 7mm;
-  height: 7mm;
-  display: grid;
-  place-items: center;
-  border: 1px solid var(--gold);
-  border-radius: 50%;
-  color: #a1813c;
-  font: 11pt Arial, sans-serif;
-}
-.page-scope .capability-item h3 {
-  margin: 0 0 .5mm;
-  color: var(--green);
-  font: 700 8pt/1.5 "Vazirmatn", Tahoma, sans-serif;
-}
-.page-scope .capability-item p {
-  margin: 0;
-  color: #5c6259;
-  font: 6.6pt/1.8 "Vazirmatn", Tahoma, sans-serif;
-}
-.page-scope .capabilities-message {
-  margin-top: 4mm;
-  padding: 2.5mm 3mm;
-  border-right: 2px solid var(--gold);
-  background: rgba(214,190,137,.13);
-}
-.page-scope .capabilities-message h3 {
-  margin: 0 0 1mm;
-  color: var(--green);
-  font: 800 9pt/1.6 "Vazirmatn", Tahoma, sans-serif;
-}
-.page-scope .capabilities-message p {
-  margin: 0 0 1mm;
-  color: #465348;
-  font: 7pt/1.8 "Vazirmatn", Tahoma, sans-serif;
-}
-.page-scope .capabilities-message span {
-  color: #9b792f;
-  font: 6.5pt Georgia, serif;
-  letter-spacing: .3px;
-}
-.page-scope .contact-panel {
-  align-self: start;
-  height: auto;
-  min-height: 0;
-  padding: 3mm 3.5mm;
-  border-radius: 3mm 0 3mm 0;
-}
-.page-scope .contact-heading {
-  padding-bottom: 1.5mm;
-  margin-bottom: 1.5mm;
-  border-bottom: 1px solid rgba(228,207,145,.45);
-}
-.page-scope .contact-heading > span {
-  font-size: 12px;
-}
-.page-scope .contact-heading h2 {
-  font-size: 11px;
-}
-.page-scope .contact-heading strong {
-  font-size: 7.5px;
-}
-.page-scope .contact-line {
-  padding: 1.7mm 0;
-  gap: 2mm;
-  font-size: 7.5px;
-}
-.page-scope .contact-line > b {
-  width: 5mm;
-  font-size: 10px;
-}
-.page-scope .contact-line span,
-.page-scope .contact-line a {
-  color: #f3efe3;
-  text-decoration: none;
-  font: 7.3px/1.7 "Vazirmatn", Tahoma, sans-serif;
-  overflow-wrap: anywhere;
-}
-.page-scope .contact-note {
-  margin: 2mm 0 0;
-  padding-top: 1mm;
-  color: #e8eee8;
-  font: 6.7px/1.8 "Vazirmatn", Tahoma, sans-serif;
-}
-@media screen and (max-width: 850px) {
-  .page-scope .capability-list {
-    grid-template-columns: 1fr;
-  }
-  .page-scope .bottom-row {
-    grid-template-columns: 1fr;
-  }
-  .page-scope .contact-panel {
-    width: 100%;
-  }
-}
-@media print {
-  .page-scope .capabilities-panel,
-  .page-scope .contact-panel {
-    break-inside: avoid;
-    page-break-inside: avoid;
-  }
-}
-
-
-/* =========================================================
-   FINAL PAGE-2 LAYOUT REFINEMENT
-   - Larger six activity cards
-   - Better vertical rhythm
-   - Refinery image above the contact strip
-   - Contact information in a horizontal band at page bottom
-   ========================================================= */
-
-/* Give the six activity groups more visual weight */
-.page-scope .scope-cards-six {
-  flex: 0 0 72mm;
-  padding: 3mm 8mm 0;
-  grid-template-rows: repeat(2, 33.5mm);
-  gap: 2.5mm 2.8mm;
-}
-.page-scope .scope-cards-six .scope-card {
-  height: 33.5mm;
-  min-height: 33.5mm;
-  border-radius: 3mm;
-}
-.page-scope .scope-cards-six .scope-label {
   min-height: 11mm;
   padding: 1.2mm 2mm;
+  display: flex;
+  align-items: center;
   gap: 1.6mm;
-}
-.page-scope .scope-cards-six .scope-icon {
-  width: 7.5mm;
-  height: 7.5mm;
-  flex-basis: 7.5mm;
-  font-size: 12px;
-}
-.page-scope .scope-cards-six .scope-label strong {
-  font-size: 7.6px;
-  line-height: 1.55;
-}
-.page-scope .scope-cards-six .scope-label span {
-  font-size: 6.4px;
-  line-height: 1.3;
-}
-
-/* Tighter and more consistent industries / experience spacing */
-.page-scope .industries-strip {
-  flex: 0 0 32mm;
-  margin-top: 2mm;
-  padding-top: 1.2mm;
-}
-.page-scope .industries-heading {
-  margin-bottom: 1mm;
-}
-.page-scope .industry-item {
-  min-height: 23mm;
-}
-.page-scope .industry-item > b {
-  width: 9mm;
-  height: 9mm;
-}
-.page-scope .industry-item svg {
-  width: 5.8mm;
-  height: 5.8mm;
-}
-.page-scope .partners-strip {
-  margin-top: 2mm;
-  padding: 1.4mm 0 1.6mm;
-}
-.page-scope .partners-strip p {
-  font-size: 6.8pt;
-  line-height: 1.75;
-}
-
-/* Capabilities take the full content width instead of sharing a row
-   with the contact card. This removes the large empty area. */
-.page-scope .bottom-row {
-  display: block;
-  flex: 1 1 auto;
-  min-height: 0;
-  padding: 3mm 9mm 2mm;
-}
-.page-scope .capabilities-panel {
-  width: 100%;
-  padding: 0;
-}
-.page-scope .capabilities-heading {
-  margin-bottom: 2.5mm;
-  padding-bottom: 1.5mm;
-}
-.page-scope .capabilities-heading h2 {
-  font-size: 14pt;
-}
-.page-scope .capability-list {
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  column-gap: 10mm;
-  row-gap: 3mm;
-}
-.page-scope .capability-item {
-  gap: 2.5mm;
-}
-.page-scope .capability-item > b {
-  flex-basis: 8mm;
-  width: 8mm;
-  height: 8mm;
-  font-size: 12pt;
-}
-.page-scope .capability-item h3 {
-  font-size: 8.5pt;
-}
-.page-scope .capability-item p {
-  font-size: 7pt;
-  line-height: 1.85;
-}
-.page-scope .capabilities-message {
-  margin-top: 3mm;
-  padding: 2mm 3mm;
-}
-
-/* Refinery photo is now a distinct cinematic strip directly above contact */
-.page-scope .scope-footer {
-  flex: 0 0 27mm;
-  height: 27mm;
-  margin-top: 1mm;
-  padding: 0 9mm 3mm;
-  align-items: end;
-}
-.page-scope .scope-footer img {
-  opacity: .88;
-  object-position: center 46%;
-}
-.page-scope .scope-footer:after {
-  background: linear-gradient(0deg, rgba(3,31,23,.78), rgba(3,31,23,.08));
-}
-.page-scope .scope-footer .footer-wave {
-  opacity: .9;
-}
-
-/* Contact details sit BELOW the refinery image, in a neat full-width band */
-.page-scope .contact-bottom {
-  flex: 0 0 23mm;
-  min-height: 23mm;
-  width: 100%;
-  margin: 0;
-  padding: 2.5mm 9mm;
-  border-radius: 0;
-  background: var(--green);
-  color: #fff;
-  display: grid;
-  grid-template-columns: 1.05fr 1fr 1.2fr;
-  grid-template-rows: 1fr;
-  align-items: center;
-  gap: 5mm;
-  direction: rtl;
-}
-.page-scope .contact-bottom .contact-heading {
-  margin: 0;
-  padding: 0;
-  border: 0;
-  gap: 2mm;
-}
-.page-scope .contact-bottom .contact-heading > span {
-  font-size: 17px;
-  color: var(--gold2);
-}
-.page-scope .contact-bottom .contact-heading h2 {
-  font-size: 10pt;
-  margin: 0;
-}
-.page-scope .contact-bottom .contact-heading strong {
-  font-size: 7.5pt;
-}
-.page-scope .contact-bottom .contact-line {
-  margin: 0;
-  padding: 1.2mm 0;
-  border-bottom: 1px solid rgba(255,255,255,.28);
-  gap: 2mm;
-  font-size: 7.5pt;
-}
-.page-scope .contact-bottom .contact-line > b {
-  width: 5mm;
-  font-size: 10pt;
-  color: var(--gold2);
-}
-.page-scope .contact-bottom .contact-line span,
-.page-scope .contact-bottom .contact-line a {
-  color: #fffdf5;
-  font: 7.4pt/1.5 "Vazirmatn", Tahoma, sans-serif;
-  text-decoration: none;
-}
-.page-scope .contact-bottom .contact-note {
-  margin: 0;
-  padding: 0;
-  color: #f2ead5;
-  font: 7pt/1.8 "Vazirmatn", Tahoma, sans-serif;
-  text-align: right;
-}
-
-/* Screen preview: keep the bottom strip readable */
-@media screen and (max-width: 850px) {
-  .page-scope .scope-cards-six {
-    flex: none;
-    grid-template-rows: none;
-    grid-auto-rows: 36vw;
-  }
-  .page-scope .scope-cards-six .scope-card {
-    height: 36vw;
-    min-height: 36vw;
-  }
-  .page-scope .bottom-row {
-    flex: none;
-    padding: 5mm;
-  }
-  .page-scope .capability-list {
-    grid-template-columns: 1fr;
-  }
-  .page-scope .scope-footer {
-    flex: none;
-    height: 28vw;
-  }
-  .page-scope .contact-bottom {
-    flex: none;
-    min-height: 0;
-    grid-template-columns: 1fr;
-    gap: 2mm;
-    padding: 4mm 5mm;
-  }
-}
-
-/* Keep all revised blocks intact in the A4 PDF */
-@media print {
-  .page-scope .scope-cards-six,
-  .page-scope .industries-strip,
-  .page-scope .partners-strip,
-  .page-scope .bottom-row,
-  .page-scope .scope-footer,
-  .page-scope .contact-bottom {
-    break-inside: avoid;
-    page-break-inside: avoid;
-  }
-}
-
-
-/* Final alignment correction for the bottom contact bar */
-.page-scope .contact-bottom {
-  grid-template-columns: 34mm 43mm 49mm minmax(0, 1fr);
-  gap: 3mm;
-  min-height: 22mm;
-  flex-basis: 22mm;
-}
-.page-scope .contact-bottom .contact-note {
-  font-size: 6.2pt;
-  line-height: 1.65;
-  max-width: none;
-}
-.page-scope .contact-bottom .contact-line {
-  min-width: 0;
-}
-.page-scope .contact-bottom .contact-line span,
-.page-scope .contact-bottom .contact-line a {
-  font-size: 6.8pt;
-  white-space: nowrap;
-}
-.page-scope .industries-strip,
-.page-scope .industries-grid {
-  width: 100%;
-  max-width: 100%;
-  min-width: 0;
-}
-.page-scope .industries-grid {
-  grid-template-columns: repeat(5, minmax(0, 1fr));
-}
-@media screen and (max-width: 850px) {
-  .page-scope .contact-bottom {
-    grid-template-columns: 1fr;
-    flex-basis: auto;
-  }
-  .page-scope .contact-bottom .contact-line span,
-  .page-scope .contact-bottom .contact-line a {
-    white-space: normal;
-  }
-}
-
-
-/* ---------------------------------------------------------
-   PETRONIAM visual refinement: typography, section tone,
-   petrochemical panorama and full contact details.
-   --------------------------------------------------------- */
-
-/* Persian copy uses Vazirmatn consistently; English labels retain Georgia. */
-.page-scope .partners-heading strong,
-.page-scope .partners-strip p,
-.page-scope .capabilities-heading h2,
-.page-scope .capability-item h3,
-.page-scope .capability-item p,
-.page-scope .capabilities-message h3,
-.page-scope .capabilities-message p,
-.page-scope .contact-bottom .contact-heading h2,
-.page-scope .contact-bottom .contact-line,
-.page-scope .contact-bottom .contact-note {
-  font-family: "Vazirmatn", Tahoma, Arial, sans-serif;
-}
-.page-scope .partners-heading {
-  align-items: center;
-  gap: 2.5mm;
-  margin-bottom: 1.8mm;
-}
-.page-scope .partners-heading strong {
-  font-size: 9pt;
-  font-weight: 800;
-  line-height: 1.7;
-}
-.page-scope .partners-heading .eyebrow {
-  font-size: 6.2pt;
-  font-weight: 400;
-  white-space: nowrap;
-}
-.page-scope .partners-strip p {
-  font-size: 7.4pt;
-  font-weight: 500;
-  line-height: 2;
-  letter-spacing: 0;
-}
-
-/* Subtle sage-tinted panel separates capabilities from the cream page. */
-.page-scope .capabilities-panel {
-  background: #e8ebe2;
-  border: 1px solid #d8ddcf;
-  border-right: 1.2mm solid #c6a04e;
-  border-radius: 2.5mm;
-  padding: 4mm 5mm 3.5mm;
-  box-shadow: 0 1mm 2.5mm rgba(20, 45, 34, .045);
-}
-.page-scope .capabilities-heading {
-  border-bottom-color: #c9d0c2;
-  margin-bottom: 3mm;
-}
-.page-scope .capabilities-heading h2 {
-  font-size: 14pt;
-  font-weight: 800;
-  line-height: 1.8;
-}
-.page-scope .capabilities-heading .eyebrow {
-  font-family: Georgia, serif;
-  font-size: 6.5pt;
-}
-.page-scope .capability-item h3 {
-  font-size: 8.7pt;
-  font-weight: 700;
-}
-.page-scope .capability-item p {
-  font-size: 7.2pt;
-  font-weight: 400;
-  line-height: 1.9;
-}
-.page-scope .capabilities-message {
-  background: rgba(255,255,255,.38);
-  border-right-color: #b99543;
-  border-radius: 1.5mm;
-}
-.page-scope .capabilities-message h3 {
-  font-size: 9pt;
-  font-weight: 800;
-}
-.page-scope .capabilities-message p {
-  font-size: 7.2pt;
-  line-height: 1.9;
-}
-
-/* Footer image: cinematic petrochemical/refinery panorama. */
-.page-scope .scope-footer {
-  overflow: hidden;
-  position: relative;
-}
-.page-scope .scope-footer img {
-  display: block;
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-  object-position: center 48%;
-  opacity: .94;
-  filter: saturate(.88) contrast(1.04);
-}
-.page-scope .scope-footer:after {
-  background: linear-gradient(0deg, rgba(3,31,23,.82), rgba(3,31,23,.08) 72%);
-}
-
-/* Contact footer now includes the full Tehran office address. */
-.page-scope .contact-bottom {
-  grid-template-columns: 30mm 35mm 39mm minmax(55mm, 1.55fr) minmax(28mm, .8fr);
-  gap: 2.5mm;
-  min-height: 25mm;
-  flex-basis: 25mm;
-  padding-top: 2.2mm;
-  padding-bottom: 2.2mm;
-}
-.page-scope .contact-bottom .contact-heading h2 {
-  font-size: 9.5pt;
-  font-weight: 800;
-}
-.page-scope .contact-bottom .contact-heading strong {
-  font-family: Georgia, serif;
-  font-size: 7pt;
-}
-.page-scope .contact-bottom .contact-line {
-  min-width: 0;
-  border-bottom: 0;
-  border-left: 1px solid rgba(228,207,145,.35);
-  padding: 1mm 1.5mm;
-}
-.page-scope .contact-bottom .contact-line span,
-.page-scope .contact-bottom .contact-line a {
-  font-family: "Vazirmatn", Tahoma, Arial, sans-serif;
-  font-size: 6.6pt;
-  line-height: 1.75;
-  white-space: normal;
-  overflow-wrap: anywhere;
-}
-.page-scope .contact-bottom .contact-address {
-  align-items: flex-start;
-}
-.page-scope .contact-bottom .contact-address span {
-  text-align: right;
-  font-size: 6.2pt;
-  line-height: 1.8;
-}
-.page-scope .contact-bottom .contact-note {
-  font-size: 6.2pt;
-  line-height: 1.8;
-}
-@media screen and (max-width: 850px) {
-  .page-scope .contact-bottom {
-    grid-template-columns: 1fr;
-    min-height: 0;
-    gap: 2mm;
-  }
-  .page-scope .contact-bottom .contact-line {
-    border-left: 0;
-    border-bottom: 1px solid rgba(228,207,145,.25);
-  }
-}
-@media print {
-  .page-scope .capabilities-panel,
-  .page-scope .contact-bottom,
-  .page-scope .scope-footer {
-    -webkit-print-color-adjust: exact;
-    print-color-adjust: exact;
-  }
-}
-
-
-/* =========================================================
-   PETRONIAM MOBILE PATCH — CONTACT VISIBILITY + INDUSTRIES
-   Keep the complete original stylesheet above this section.
-   ========================================================= */
-@media screen and (max-width: 850px) {
-  .page-scope .industries-strip {
-    flex: 0 0 auto;
-    height: auto;
-    min-height: 0;
-    margin-left: 5mm;
-    margin-right: 5mm;
-    padding-bottom: 2mm;
-  }
-  .page-scope .industries-grid {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    width: 100%;
-  }
-  .page-scope .industry-item {
-    min-height: 27mm;
-    padding: 2mm 1mm;
-    border-bottom: 1px solid rgba(198,160,78,.35);
-  }
-  .page-scope .industry-item > span {
-    white-space: normal;
-    overflow-wrap: anywhere;
-    font-size: 6.2pt;
-  }
-
-  /* Contact section must remain visible below the refinery image. */
-  .page-scope aside.contact-panel.contact-bottom,
-  .page-scope .contact-bottom {
-    display: grid !important;
-    visibility: visible !important;
-    opacity: 1 !important;
-    position: relative;
-    width: 100%;
-    height: auto;
-    min-height: 0;
-    max-height: none;
-    flex: 0 0 auto;
-    grid-template-columns: minmax(0, 1fr);
-    grid-auto-rows: auto;
-    gap: 2.5mm;
-    margin: 0;
-    padding: 5mm 5mm;
-    overflow: visible;
-    background: var(--green, #062f22);
-    color: #fffdf5;
-    z-index: 2;
-  }
-  .page-scope .contact-bottom .contact-heading,
-  .page-scope .contact-bottom .contact-line,
-  .page-scope .contact-bottom .contact-note {
-    display: flex;
-    visibility: visible;
-    opacity: 1;
-    min-width: 0;
-    width: 100%;
-  }
-  .page-scope .contact-bottom .contact-heading {
-    align-items: center;
-    gap: 3mm;
-  }
-  .page-scope .contact-bottom .contact-line {
-    align-items: flex-start;
-    gap: 2.5mm;
-    padding: 2mm 0;
-    border: 0;
-    border-bottom: 1px solid rgba(255,255,255,.22);
-  }
-  .page-scope .contact-bottom .contact-line span,
-  .page-scope .contact-bottom .contact-line a {
-    display: block;
-    color: #fffdf5;
-    font: 9pt/1.9 "Vazirmatn", Tahoma, sans-serif;
-    white-space: normal;
-    overflow-wrap: anywhere;
-    word-break: normal;
-  }
-  .page-scope .contact-bottom .contact-address span {
-    font-size: 8.5pt;
-    line-height: 2;
-  }
-  .page-scope .contact-bottom .contact-note {
-    display: block;
-    margin: 1mm 0 0;
-    color: #f2ead5;
-    font: 8pt/1.9 "Vazirmatn", Tahoma, sans-serif;
-  }
-}
+  background: linear-gradient(90deg
