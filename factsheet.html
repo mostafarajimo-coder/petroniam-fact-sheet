@@ -1,309 +1,300 @@
 <!doctype html>
 <html lang="fa" dir="rtl">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<title>پترونیام | فکت‌شیت</title>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@300;400;500;600;700;800&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet">
-<style>
-@charset "UTF-8";
-:root{--green:#063B29;--deep:#061e16;--gold:#c6a04e;--gold2:#e8c66d;--cream:#f3f0e5;--ink:#173326}
-*{box-sizing:border-box}
-html{background:#101b16;scroll-behavior:smooth}
-body{margin:0;font-family:Vazirmatn,Tahoma,sans-serif;color:#fff;background:radial-gradient(circle at 10% 5%,#1a5037 0,transparent 28%),#101b16;overflow-x:hidden}
-.ambient{position:fixed;width:420px;height:420px;border-radius:50%;filter:blur(100px);opacity:.16;pointer-events:none;z-index:0}
-.ambient-a{background:#c69b3c;top:5%;left:-180px}
-.ambient-b{background:#087447;right:-180px;bottom:5%}
-.document{position:relative;z-index:1;width:210mm;margin:16mm auto;display:grid;gap:12mm}
-.page{width:210mm;height:297mm;position:relative;overflow:hidden;box-shadow:0 22px 70px #0008;isolation:isolate}
-
-/* صفحه اول */
-.cover{padding:14mm 13mm;background:linear-gradient(145deg,#062e20,#03170f 72%,#0a3826)}
-.cover-photo{position:absolute;inset:0 0 auto;height:145mm;background:url('refinery-hero.jpg') center 42%/cover;z-index:-3;transform:scale(1.05);transition:transform .3s ease-out}
-.cover-overlay{position:absolute;inset:0;z-index:-2;background:linear-gradient(90deg,#031c13 0%,#031c13e8 30%,#031c1380 64%,#031c1320),linear-gradient(180deg,#031c1330 0%,#031c1340 35%,#031c13 66%,#031c13 100%)}
-.gold-ribbon{position:absolute;z-index:-1;width:190mm;height:100mm;border:1.5mm solid transparent;border-top-color:var(--gold2);border-right-color:var(--gold2);border-radius:0 100% 0 0;transform:rotate(13deg);filter:drop-shadow(0 0 5px #e8c66d88);pointer-events:none}
-.ribbon-a{top:58mm;right:-70mm}
-.ribbon-b{top:66mm;right:-78mm;border-width:.35mm;opacity:.8}
-.orb{position:absolute;border-radius:50%;background:radial-gradient(circle at 30% 25%,#fff7cf,#d2a747 35%,#66451b 70%,transparent 72%);filter:blur(.3px);opacity:.65;pointer-events:none}
-.orb-a{width:4mm;height:4mm;top:76mm;right:32mm}
-.orb-b{width:2mm;height:2mm;top:110mm;right:65mm}
-.brand{display:flex;align-items:center;gap:4mm}
-.logo{width:27mm;height:27mm;border-radius:50%;background:#f3eedc;border:1.2mm solid var(--gold2);box-shadow:0 0 0 1.5mm #d4ae5730,0 5mm 12mm #0007;overflow:hidden;display:grid;place-items:center}
-.logo img{width:100%;height:100%;object-fit:contain;padding:2mm}
-.logo span{display:none;color:var(--green);font:700 24pt 'Playfair Display'}
-.en-name{font:700 25pt 'Playfair Display';color:var(--gold2);direction:ltr;text-shadow:0 2px 12px #000}
-.fa-name{font-weight:700;font-size:12pt;color:#fff2d0}
-.micro{font:7pt 'Playfair Display';letter-spacing:3px;color:#e3c87f;margin-top:2mm}
-.cover-content{margin-top:23mm;max-width:145mm}
-.eyebrow{font:600 7pt 'Playfair Display';letter-spacing:2px;color:var(--gold2);direction:ltr}
-.cover-content h1{font-size:27pt;line-height:1.55;margin:3mm 0;color:#fff;font-weight:800;text-shadow:0 3px 12px #000}
-.cover-content h1 em{font-style:normal;color:var(--gold2)}
-.english{font:600 9pt 'Playfair Display';direction:ltr;color:#f7e9bd}
-.gold-line{width:76mm;height:.6mm;background:linear-gradient(90deg,transparent,var(--gold2));margin-top:5mm}
-.glass{margin-top:16mm;padding:5mm 6mm;border:1px solid #e0bd6266;border-radius:5mm;background:linear-gradient(125deg,#06291edb,#092f22a8);box-shadow:0 8px 28px #0003;backdrop-filter:blur(8px)}
-.section-title{display:flex;align-items:center;justify-content:space-between;gap:4mm;margin-bottom:3mm}
-.section-title span{font:6pt 'Playfair Display';letter-spacing:1.5px;color:var(--gold2);direction:ltr}
-.section-title h2{margin:0;color:var(--gold2);font-size:15pt}
-.glass p{font-size:9pt;line-height:2.05;text-align:justify;margin:0;color:#f4f1e7}
-.workflow{margin-top:10mm}
-.steps{display:flex;align-items:center;justify-content:space-between;margin-top:5mm}
-.step{width:22%;display:flex;flex-direction:column;align-items:center;text-align:center;gap:1.5mm}
-.step b{width:15mm;height:15mm;border:1px solid var(--gold2);border-radius:50%;display:grid;place-items:center;color:var(--gold2);font:700 12pt 'Playfair Display';box-shadow:0 0 22px #c6a04e30}
-.step strong{font-size:8pt}
-.step small{font-size:6.5pt;color:#d4d9d0}
-.steps i{font-style:normal;color:var(--gold2);font-size:20pt}
-.cover-footer{position:absolute;bottom:8mm;left:13mm;right:13mm;padding-top:3mm;border-top:1px solid #c6a04e77;display:flex;justify-content:space-between;color:#d8c58f;font:6pt 'Playfair Display';letter-spacing:1.2px;direction:ltr}
-
-/* صفحه دوم */
-.capabilities{padding:13mm 11mm 8mm;background:radial-gradient(circle at 90% 20%,#175239 0,transparent 34%),linear-gradient(155deg,#052a1d,#031b13 78%,#0a3826)}
-.capabilities:before{content:'';position:absolute;inset:0;z-index:-1;background-image:radial-gradient(#c6a04e25 .6px,transparent .7px);background-size:5mm 5mm;opacity:.35}
-.cap-head{display:flex;align-items:center;justify-content:space-between;margin-bottom:7mm}
-.eyebrow.dark{color:#b99448}
-.cap-head h2{font-size:21pt;margin:1mm 0;color:var(--gold2)}
-.cap-head p{margin:0;color:#d6dfd6;font-size:8pt}
-.monogram{width:18mm;height:18mm;border:1mm solid var(--gold);border-radius:50%;display:grid;place-items:center;font:700 17pt 'Playfair Display';color:var(--gold2);position:relative}
-.monogram span{position:absolute;right:0;top:0;font-size:7pt}
-.cards{display:grid;grid-template-columns:repeat(3,1fr);gap:4mm}
-.cap-card{height:51mm;position:relative;border:1px solid #d6b65e;border-radius:4mm;overflow:hidden;background:#0b3023;box-shadow:0 6px 18px #0005;transform-style:preserve-3d;transition:transform .2s ease,box-shadow .2s ease}
-.cap-card:hover{box-shadow:0 12px 26px #0008,0 0 20px #d7ae4c33}
-.cap-image{height:28mm;background-size:cover;background-position:center;filter:saturate(.9)}
-.cap-image:after{content:'';display:block;height:100%;background:linear-gradient(180deg,transparent,#061c14aa)}
-.chem{background-image:url('https://images.unsplash.com/photo-1532094349884-543bc11b234d?auto=format&fit=crop&w=650&q=85')}
-.catalyst{background-image:url('https://images.unsplash.com/photo-1581093458791-9d42e3c7b7f2?auto=format&fit=crop&w=650&q=85')}
-.steel{background-image:url('https://images.unsplash.com/photo-1567789884554-0b844b597180?auto=format&fit=crop&w=650&q=85')}
-.instrument{background-image:url('https://images.unsplash.com/photo-1581092160562-40aa08e78837?auto=format&fit=crop&w=650&q=85')}
-.pumps{background-image:url('https://images.unsplash.com/photo-1581092580497-e0d23cbdf1dc?auto=format&fit=crop&w=650&q=85')}
-.machinery{background-image:url('https://images.unsplash.com/photo-1565043589221-1a6fd9ae45c7?auto=format&fit=crop&w=650&q=85')}
-.cap-content{padding:2mm 3mm}
-.cap-content small{font:5.5pt 'Playfair Display';letter-spacing:1px;color:var(--gold2);direction:ltr}
-.cap-content h3{font-size:9pt;margin:1mm 0;color:#fff}
-.cap-content p{font-size:6.5pt;color:#d8e0d7;margin:0;line-height:1.5}
-.industries{margin-top:8mm;padding:5mm;background:linear-gradient(120deg,#0b3c29,#061f16);border:1px solid #b9954b;border-radius:4mm;box-shadow:0 8px 20px #0003}
-.industries .section-title{justify-content:center}
-.industry-items{display:grid;grid-template-columns:repeat(5,1fr);text-align:center}
-.industry-items>div{display:flex;flex-direction:column;align-items:center;gap:1mm;border-left:1px solid #c6a04e55}
-.industry-items>div:last-child{border:0}
-.industry-items b{font-size:21pt;color:var(--gold2)}
-.industry-items strong{font-size:7.5pt}
-.industry-items small{font:6pt 'Playfair Display';color:#d8c58f;direction:ltr}
-.bottom{display:grid;grid-template-columns:1fr 1.15fr;gap:6mm;margin-top:7mm}
-.bottom h2{font-size:12pt;color:var(--gold2);margin:1mm 0 2mm}
-.references p{font-size:7.3pt;line-height:1.9;color:#e8eee7;margin:0}
-.references small{display:block;color:#aab9ad;font-size:5.5pt;margin-top:2mm}
-.contact{border-right:1px solid var(--gold);padding-right:5mm}
-.contact p{display:flex;gap:2mm;margin:1.3mm 0;font-size:6.7pt;line-height:1.65;color:#edf0e8}
-.contact p b{min-width:14mm;color:var(--gold2)}
-.contact p span{overflow-wrap:anywhere}
-.cap-footer{position:absolute;bottom:0;left:0;right:0;min-height:27mm;padding:4mm 11mm;background:linear-gradient(100deg,#041b12,#0c3c29);border-top:1.2mm solid var(--gold);display:flex;align-items:center;justify-content:space-between;gap:4mm}
-.footer-brand{font:700 14pt 'Playfair Display';color:var(--gold2);direction:ltr}
-.footer-brand small{display:block;font:5.5pt 'Playfair Display';letter-spacing:2px}
-.cap-footer strong{font-size:8pt;color:#f2dfaa}
-.qr-dummy{width:17mm;height:17mm;background:#eee;color:#173326;display:grid;place-content:center;text-align:center;font:700 11pt 'Playfair Display';border:1mm solid white}
-.qr-dummy small{font:4.5pt Vazirmatn}
-.reveal{animation:rise .8s both}
-@keyframes rise{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
-@media(max-width:850px){
-  .document{width:100%;margin:0;gap:0}
-  .page{width:100%;height:auto;min-height:142vw;box-shadow:none}
-  .cover{padding:7vw}
-  .capabilities{padding:7vw 5vw 35vw}
-  .cover-content{margin-top:14vw}
-  .cover-content h1{font-size:7vw}
-  .glass{margin-top:10vw}
-  .brand .en-name{font-size:7vw}
-  .cap-head h2{font-size:6vw}
-  .cap-card{height:34vw}
-  .cap-image{height:18vw}
-  .cap-content h3{font-size:2.5vw}
-  .cap-content p{font-size:1.8vw}
-  .bottom{margin-bottom:5vw}
-}
-@media(prefers-reduced-motion:reduce){*,*:before,*:after{animation:none!important;transition:none!important}}
-@page{size:A4;margin:0}
-@media print{
-  html,body{margin:0;background:#fff}
-  .ambient{display:none}
-  .document{width:210mm;margin:0;display:block}
-  .page{width:210mm;height:297mm;margin:0;box-shadow:none;break-after:page;page-break-after:always;-webkit-print-color-adjust:exact;print-color-adjust:exact}
-  .page:last-child{break-after:auto}
-  .reveal{animation:none}
-  .cap-card{transform:none!important}
-}
-</style>
+  <meta charset="utf-8">
+  <title>PETRONIAM — Industrial Poster & Contact Card</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;500;600;700;800;900&family=DM+Sans:wght@400;500;700&family=Playfair+Display:wght@700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
 </head>
 <body>
-<div class="ambient ambient-a"></div>
-<div class="ambient ambient-b"></div>
 
-<main class="document">
+<!-- ================= POSTER PAGE ================= -->
+<section class="poster">
 
-  <!-- ================= صفحه اول ================= -->
-  <section class="page cover" id="page1">
-    <div class="cover-photo" data-depth="1"></div>
-    <div class="cover-overlay"></div>
-    <div class="orb orb-a" data-depth="2"></div>
-    <div class="orb orb-b" data-depth="3"></div>
-    <div class="gold-ribbon ribbon-a"></div>
-    <div class="gold-ribbon ribbon-b"></div>
-
-    <header class="brand reveal">
-      <div class="logo">
-        <img src="assets/petroniam-logo.webp" alt="لوگوی اصلی پترونیام"
-             onerror="this.style.display='none';this.nextElementSibling.style.display='grid'">
-        <span>P</span>
-      </div>
-      <div>
-        <div class="en-name">PETRONIAM</div>
-        <div class="fa-name">شرکت فرآیندهای پیشرو پترونیام</div>
-        <div class="micro">PISHRO PROCESSES</div>
-      </div>
-    </header>
-
-    <div class="cover-content reveal">
-      <div class="eyebrow">INDUSTRIAL SUPPLY &amp; PROCESS SOLUTIONS</div>
-      <h1>شریک تجاری شما<br><em>در تأمین راهکارهای صنعتی</em></h1>
-      <p class="english">Your Partner in Industrial Supply Solutions</p>
-      <div class="gold-line"></div>
+  <!-- TOP HERO SECTION -->
+  <div class="poster-top">
+    <!-- Refinery photo on LEFT (in RTL visual right, but layout LTR for absolute control) -->
+    <div class="top-right-photo">
+      <img src="assets/refinery-sunset.jpg" alt="Oil refinery at sunset">
+      <div class="diag-cut"></div>
     </div>
 
-    <section class="about glass reveal">
-      <div class="section-title">
-        <span>01 / ABOUT US</span>
-        <h2>درباره پترونیام</h2>
+    <!-- Logo + Brand Info -->
+    <div class="top-brand">
+      <div class="logo-circle">
+        <!-- جایگزینی با لوگوی اصلی: <img src="assets/petroniam-logo.png"> -->
+        <div class="logo-fallback">
+          <div class="logo-arc top">Pishro Processes</div>
+          <div class="logo-mid">Petroniam</div>
+          <div class="logo-arc bot">Pishro Processes</div>
+        </div>
       </div>
-      <p>
-        شرکت فرآیندهای پیشرو پترونیام با رویکردی تخصصی در زمینه تأمین مواد اولیه، مواد شیمیایی،
-        کاتالیست‌ها و تجهیزات صنعتی فعالیت می‌کند. تمرکز ما بر شناخت نیاز مشتری، بررسی مشخصات فنی
-        و هماهنگی فرآیند تأمین برای صنایع نفت، گاز، پالایش، پتروشیمی و فولاد است.
-      </p>
-    </section>
 
-    <section class="workflow reveal">
-      <div class="section-title">
-        <span>02 / SUPPLY PROCESS</span>
-        <h2>از درخواست تا تحویل</h2>
+      <h1 class="brand-fa">شرکت فرآیندهای پیشرو پترونيام</h1>
+      <h2 class="brand-en" dir="ltr">Petroniam Pishro Processes</h2>
+
+      <div class="gold-line"></div>
+
+      <p class="tagline" dir="ltr">Your Trusted Partner in<br>Industrial Supply &amp; Process Solutions</p>
+    </div>
+
+    <!-- Top-right diagonal gold border -->
+    <div class="top-diag-gold"></div>
+  </div>
+
+  <!-- HEADLINE SECTION -->
+  <div class="headline-section">
+    <div class="headline-deco-left"></div>
+    <h2 class="headline-fa">
+      تأمین‌کننده راهکارهای پایدار<br>
+      در زنجیره تأمین صنعتی
+    </h2>
+  </div>
+
+  <!-- TWO-COLUMN PARAGRAPHS -->
+  <div class="intro-two-col">
+    <p>
+      پترونيام با ایجاد شبکه‌ای گسترده و استراتژیک از<br>
+      تأمین‌کنندگان معتبر داخلی و بین‌المللی، پلی مطمئن و<br>
+      پایدار میان تولیدکنندگان و مصرف‌کنندگان صنعتی ایجاد<br>
+      کرده است. هدف غایی ما، ارائه محصولاتی با کیفیت برتر،<br>
+      قیمت رقابتی و مدیریت دقیق زمان تحویل است تا شما<br>
+      را در مسیر توسعه و پیشرفت، یاری رسانیم.
+    </p>
+    <p>
+      شرکت فرآیندهای پیشرو پترونيام، با بهره‌گیری از دانش فنی<br>
+      متخصصان خبره و تجربه ارزشمند در حوزه تأمین تجهیزات،<br>
+      مواد اولیه و راهکارهای جامع صنعتی، پیشگام در پاسخگویی<br>
+      به نیازهای پیچیده صنایع است. ما با اتخاذ رویکردی<br>
+      مشتری‌محور و پایبندی به استانداردهای کیفی، بر این باوریم<br>
+      که کیفیت، سنگ‌بنای اعتماد است.
+    </p>
+  </div>
+
+  <!-- MAIN ACTIVITY AREAS -->
+  <div class="section-divider">
+    <span class="divider-line"></span>
+    <span class="divider-title">حوزه‌های اصلی فعالیت</span>
+    <span class="divider-line"></span>
+  </div>
+
+  <div class="cards-grid">
+    <!-- Card 1: تجهیزات صنعتی و فرآیندی -->
+    <div class="activity-card">
+      <div class="card-icon">
+        <!-- Gear icon SVG -->
+        <svg viewBox="0 0 24 24" fill="none" stroke="#D6AE48" stroke-width="1.6">
+          <circle cx="12" cy="12" r="3"/>
+          <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/>
+        </svg>
       </div>
-      <div class="steps">
-        <div class="step"><b>01</b><strong>دریافت درخواست</strong><small>شناخت نیاز و مشخصات</small></div>
-        <i>›</i>
-        <div class="step"><b>02</b><strong>بررسی فنی</strong><small>ارزیابی الزامات</small></div>
-        <i>›</i>
-        <div class="step"><b>03</b><strong>هماهنگی تأمین</strong><small>بررسی منابع و خرید</small></div>
-        <i>›</i>
-        <div class="step"><b>04</b><strong>پیگیری تحویل</strong><small>تا تحویل کالا</small></div>
+      <h3>تجهیزات صنعتی و فرآیندی</h3>
+      <ul>
+        <li>پمپ‌ها، کمپرسورها و توربین‌ها</li>
+        <li>مبدل‌های حرارتی و مخازن تحت فشار</li>
+        <li>ابزار دقیق و کنترل فرآیند</li>
+        <li>تجهیزات جانبی و یدکی</li>
+      </ul>
+      <div class="card-photo">
+        <img src="assets/pump.jpg" alt="Industrial pump">
       </div>
-    </section>
+    </div>
 
-    <footer class="cover-footer">
-      <span>ENGINEERING • PROCUREMENT • DELIVERY</span>
-      <b>01 — PETRONIAM</b>
-    </footer>
-  </section>
-
-  <!-- ================= صفحه دوم ================= -->
-  <section class="page capabilities" id="page2">
-    <header class="cap-head reveal">
-      <div>
-        <span class="eyebrow dark">OUR CAPABILITIES</span>
-        <h2>توانمندی‌ها و حوزه‌های فعالیت</h2>
-        <p>راهکارهای تأمین متناسب با نیاز صنایع</p>
+    <!-- Card 2: آهن‌آلات و استنلس استیل -->
+    <div class="activity-card">
+      <div class="card-icon">
+        <svg viewBox="0 0 24 24" fill="none" stroke="#D6AE48" stroke-width="1.6">
+          <path d="M3 7l9-4 9 4-9 4-9-4z"/>
+          <path d="M3 12l9 4 9-4"/>
+          <path d="M3 17l9 4 9-4"/>
+        </svg>
       </div>
-      <div class="monogram">P<span>✦</span></div>
-    </header>
-
-    <section class="cards">
-      <article class="cap-card tilt">
-        <div class="cap-image chem"></div>
-        <div class="cap-content"><small>01 / MATERIALS</small><h3>مواد اولیه پتروشیمی</h3><p>مواد اولیه و محصولات مورد نیاز زنجیره پتروشیمی</p></div>
-      </article>
-      <article class="cap-card tilt">
-        <div class="cap-image catalyst"></div>
-        <div class="cap-content"><small>02 / CHEMICALS</small><h3>مواد شیمیایی و کاتالیست‌ها</h3><p>مواد شیمیایی صنعتی، افزودنی‌ها و کاتالیست‌ها</p></div>
-      </article>
-      <article class="cap-card tilt">
-        <div class="cap-image steel"></div>
-        <div class="cap-content"><small>03 / STEEL</small><h3>آهن‌آلات و استنلس استیل</h3><p>انواع ورق، مقاطع فولادی، لوله و اتصالات</p></div>
-      </article>
-      <article class="cap-card tilt">
-        <div class="cap-image instrument"></div>
-        <div class="cap-content"><small>04 / INSTRUMENTATION</small><h3>ابزار دقیق و برق صنعتی</h3><p>تجهیزات اندازه‌گیری، کنترل و ملزومات برق</p></div>
-      </article>
-      <article class="cap-card tilt">
-        <div class="cap-image pumps"></div>
-        <div class="cap-content"><small>05 / ROTATING</small><h3>تجهیزات مکانیکی و دوار</h3><p>پمپ، کمپرسور، سانتریفیوژ و تجهیزات فرآیندی</p></div>
-      </article>
-      <article class="cap-card tilt">
-        <div class="cap-image machinery"></div>
-        <div class="cap-content"><small>06 / MACHINERY</small><h3>ماشین‌آلات تخصصی صنعتی</h3><p>تجهیزات و ماشین‌آلات متناسب با نیاز پروژه</p></div>
-      </article>
-    </section>
-
-    <section class="industries reveal">
-      <div class="section-title">
-        <span>INDUSTRIES WE SERVE</span>
-        <h2>صنایع تحت پوشش</h2>
+      <h3>آهن‌آلات و استنلس استیل</h3>
+      <ul>
+        <li>انواع مقاطع فولادی و آلیاژی</li>
+        <li>لوله و اتصالات صنعتی</li>
+        <li>ورق و پروفیل استنلس استیل</li>
+        <li>میلگرد و فلنج</li>
+      </ul>
+      <div class="card-photo">
+        <img src="assets/steel-pipes.jpg" alt="Steel pipes">
       </div>
-      <div class="industry-items">
-        <div><b>♧</b><strong>نفت و گاز</strong><small>Oil &amp; Gas</small></div>
-        <div><b>♜</b><strong>پالایشگاه</strong><small>Refineries</small></div>
-        <div><b>⌘</b><strong>پتروشیمی</strong><small>Petrochemical</small></div>
-        <div><b>⚗</b><strong>صنایع شیمیایی</strong><small>Chemical</small></div>
-        <div><b>⚙</b><strong>فولاد</strong><small>Steel</small></div>
+    </div>
+
+    <!-- Card 3: مواد شیمیایی صنعتی -->
+    <div class="activity-card">
+      <div class="card-icon">
+        <svg viewBox="0 0 24 24" fill="none" stroke="#D6AE48" stroke-width="1.6">
+          <path d="M9 3h6v6l4 9a2 2 0 0 1-2 3H7a2 2 0 0 1-2-3l4-9V3z"/>
+        </svg>
       </div>
-    </section>
-
-    <section class="bottom reveal">
-      <div class="references">
-        <span class="eyebrow dark">COOPERATION</span>
-        <h2>سوابق همکاری</h2>
-        <p>پالایشگاه نفت آبادان · مناطق نفت‌خیز جنوب · قرارگاه سازندگی خاتم‌الانبیاء · فولاد حامیران</p>
-        <small>نام مجموعه‌ها بر اساس اطلاعات ارائه‌شده؛ پیش از انتشار نهایی تأیید شود.</small>
+      <h3>مواد شیمیایی صنعتی</h3>
+      <ul>
+        <li>حلال‌ها و مواد شیمیایی خاص</li>
+        <li>کاتالیست‌ها و افزودنی‌ها</li>
+        <li>مواد شیمیایی پایه و واسطه</li>
+        <li>برندهای معتبر جهانی</li>
+      </ul>
+      <div class="card-photo">
+        <img src="assets/chemical-flasks.jpg" alt="Chemical flasks">
       </div>
-      <div class="contact">
-        <span class="eyebrow dark">GET IN TOUCH</span>
-        <h2>ارتباط با پترونیام</h2>
-        <p><b>تلفن</b><span dir="ltr">09030689795 · 09121930416</span></p>
-        <p><b>ایمیل</b><span>Petroniam.co@gmail.com</span></p>
-        <p><b>اینستاگرام</b><span dir="ltr">petroniam.co</span></p>
-        <p><b>نشانی</b><span>تهران، سعادت‌آباد، سرو غربی، خیابان ریاضی‌بخش، کوچه هفدهم غربی، مجتمع تجاری عرفان، واحد ۵۰۳</span></p>
+    </div>
+
+    <!-- Card 4: اقلام تخصصی و جانبی -->
+    <div class="activity-card">
+      <div class="card-icon">
+        <svg viewBox="0 0 24 24" fill="none" stroke="#D6AE48" stroke-width="1.6">
+          <path d="M7 7h10v10H7z"/>
+          <path d="M12 3v4M12 17v4M3 12h4M17 12h4"/>
+        </svg>
       </div>
-    </section>
+      <h3>اقلام تخصصی و جانبی</h3>
+      <ul>
+        <li>واشر، پیچ و مهره صنعتی</li>
+        <li>لوازم ایمنی و حفاظتی</li>
+        <li>ابزارآلات و تجهیزات کارگاهی</li>
+        <li>منتقلات و لوازم مصرفی</li>
+      </ul>
+      <div class="card-photo">
+        <img src="assets/flanges.jpg" alt="Industrial flanges">
+      </div>
+    </div>
+  </div>
 
-    <footer class="cap-footer">
-      <div class="footer-brand">PETRONIAM<small>PISHRO PROCESSES</small></div>
-      <strong>با پترونیام، آینده صنعتی مطمئن‌تری بسازید.</strong>
-      <div class="qr-dummy">QR<small>کد واقعی درج شود</small></div>
-    </footer>
-  </section>
+  <!-- INDUSTRIES SERVED STRIP -->
+  <div class="section-divider">
+    <span class="divider-line"></span>
+    <span class="divider-title">گستره صنایع تحت پوشش</span>
+    <span class="divider-line"></span>
+  </div>
 
-</main>
+  <div class="industries-strip">
+    <div class="industry-item">
+      <div class="ind-icon">
+        <svg viewBox="0 0 24 24" fill="none" stroke="#D6AE48" stroke-width="1.5">
+          <path d="M3 21V9l5 3V9l5 3V5l5 3v13H3z"/>
+        </svg>
+      </div>
+      <div class="ind-fa">پالایشگاه‌ها</div>
+      <div class="ind-en" dir="ltr">Refineries</div>
+    </div>
+    <div class="industry-item">
+      <div class="ind-icon">
+        <svg viewBox="0 0 24 24" fill="none" stroke="#D6AE48" stroke-width="1.5">
+          <circle cx="12" cy="12" r="3"/>
+          <circle cx="6" cy="6" r="2"/>
+          <circle cx="18" cy="6" r="2"/>
+          <circle cx="6" cy="18" r="2"/>
+          <circle cx="18" cy="18" r="2"/>
+          <path d="M8 8l2 2M16 8l-2 2M8 16l2-2M16 16l-2-2"/>
+        </svg>
+      </div>
+      <div class="ind-fa">پتروشیمی</div>
+      <div class="ind-en" dir="ltr">Petrochemical</div>
+    </div>
+    <div class="industry-item">
+      <div class="ind-icon">
+        <svg viewBox="0 0 24 24" fill="none" stroke="#D6AE48" stroke-width="1.5">
+          <path d="M12 2s6 7 6 12a6 6 0 1 1-12 0c0-5 6-12 6-12z"/>
+        </svg>
+      </div>
+      <div class="ind-fa">نفت و گاز</div>
+      <div class="ind-en" dir="ltr">Oil &amp; Gas</div>
+    </div>
+    <div class="industry-item">
+      <div class="ind-icon">
+        <svg viewBox="0 0 24 24" fill="none" stroke="#D6AE48" stroke-width="1.5">
+          <path d="M4 20V10l4 2V10l4 2V6l4 2v12H4z"/>
+          <path d="M18 8v12"/>
+        </svg>
+      </div>
+      <div class="ind-fa">صنایع شیمیایی</div>
+      <div class="ind-en" dir="ltr">Chemical Industries</div>
+    </div>
+    <div class="industry-item">
+      <div class="ind-icon">
+        <svg viewBox="0 0 24 24" fill="none" stroke="#D6AE48" stroke-width="1.5">
+          <circle cx="12" cy="12" r="3"/>
+          <path d="M12 2v3M12 19v3M2 12h3M19 12h3M5 5l2 2M17 17l2 2M19 5l-2 2M7 17l-2 2"/>
+        </svg>
+      </div>
+      <div class="ind-fa">صنایع فرآیندی</div>
+      <div class="ind-en" dir="ltr">Process Industries</div>
+    </div>
+  </div>
 
-<script>
-// افکت پارالاکس و چرخش ۳بعدی کارت‌ها؛ در چاپ و حالت کاهش حرکت غیرفعال می‌شود
-(() => {
-  const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-  if (reduce || window.matchMedia('print').matches) return;
+  <!-- CLOSING TAGLINE -->
+  <div class="closing-tagline">
+    <p class="close-fa">با پترونيام، آینده صنعتی مطمئن‌تری بسازید.</p>
+    <p class="close-en" dir="ltr">Build a Safer Industrial Future with Petroniam.</p>
+  </div>
 
-  const hero = document.querySelector('.cover-photo');
-  document.addEventListener('pointermove', (e) => {
-    if (!hero || e.pointerType === 'touch') return;
-    const x = (e.clientX / window.innerWidth - .5);
-    const y = (e.clientY / window.innerHeight - .5);
-    hero.style.transform = `scale(1.07) translate(${x * -10}px, ${y * -7}px)`;
-  }, {passive:true});
+  <!-- FOOTER -->
+  <footer class="poster-footer">
+    <div class="footer-left">
+      <div class="qr-box">
+        <!-- QR placeholder: فقط از آدرس تأیید شده تولید شود -->
+        <div class="qr-placeholder">QR</div>
+      </div>
+    </div>
+    <div class="footer-center">
+      <div class="footer-email" dir="ltr">
+        <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="#D6AE48" stroke-width="1.8">
+          <rect x="3" y="5" width="18" height="14" rx="2"/>
+          <path d="M3 7l9 6 9-6"/>
+        </svg>
+        <span>Petroniam.co@gmail.com</span>
+      </div>
+    </div>
+    <div class="footer-right" dir="ltr">
+      <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="#D6AE48" stroke-width="1.8">
+        <path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1 1 .3 2 .6 2.9a2 2 0 0 1-.5 2.1L8 9.9a16 16 0 0 0 6 6l1.2-1.2a2 2 0 0 1 2.1-.5c.9.3 1.9.5 2.9.6a2 2 0 0 1 1.7 2z"/>
+      </svg>
+      <span>09030689795 - 09121930416</span>
+    </div>
+  </footer>
 
-  document.querySelectorAll('.tilt').forEach(card => {
-    card.addEventListener('pointermove', e => {
-      const r = card.getBoundingClientRect();
-      const x = (e.clientX - r.left) / r.width - .5;
-      const y = (e.clientY - r.top) / r.height - .5;
-      card.style.transform = `perspective(700px) rotateY(${x * 7}deg) rotateX(${-y * 7}deg) translateY(-2px)`;
-    });
-    card.addEventListener('pointerleave', () => card.style.transform = '');
-  });
-})();
-</script>
+</section>
+
+<!-- ================= CONTACT CARD PAGE ================= -->
+<section class="contact-card">
+  <div class="cc-bg"></div>
+  <div class="cc-content">
+    <div class="cc-logo-circle">
+      <div class="logo-fallback">
+        <div class="logo-arc top">Pishro Processes</div>
+        <div class="logo-mid">Petroniam</div>
+        <div class="logo-arc bot">Pishro Processes</div>
+      </div>
+    </div>
+    <h2 class="cc-fa">شرکت فرآیندهای پیشرو پترونيام</h2>
+    <div class="cc-gold-line"></div>
+    <h3 class="cc-en" dir="ltr">Petroniam Pishro Processes</h3>
+
+    <div class="cc-phones">
+      <div class="cc-phone"><span class="cc-icon">☎</span><span dir="ltr">۰۹۰۳۰۶۸۹۷۹۵</span></div>
+      <div class="cc-phone"><span class="cc-icon">☎</span><span dir="ltr">۰۹۱۲۱۹۳۰۴۱۶</span></div>
+      <div class="cc-phone"><span class="cc-icon">☎</span><span dir="ltr">۰۹۳۸۰۸۳۹۳۷۱</span></div>
+      <div class="cc-phone"><span class="cc-icon">☎</span><span dir="ltr">۰۹۳۷۰۷۶۴۲۶۸</span></div>
+    </div>
+
+    <div class="cc-address">
+      <span class="cc-pin">📍</span>
+      <span>تهران، سعادت آباد سرو غربی خیابان ریاضی بخشایش<br>کوچه هفدهم غربی مجتمع تجاری عرفان واحد ۵۰۳</span>
+    </div>
+
+    <div class="cc-insta">
+      <span class="cc-ig-icon">📷</span>
+      <span dir="ltr">petroniam.co</span>
+    </div>
+
+    <div class="cc-qr">
+      <div class="qr-placeholder">QR</div>
+    </div>
+  </div>
+</section>
+
 </body>
 </html>
